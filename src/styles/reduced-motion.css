@@ -1,0 +1,61 @@
+/* Reduced Motion & Forced Colors Support (R-39, Pattern #15) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .rule-sweep,
+  .dialog-scan-beam {
+    animation: none !important;
+  }
+
+  .grove-tour {
+    height: auto !important;
+  }
+
+  .grove-tour-sticky {
+    position: relative !important;
+    height: auto !important;
+    min-height: 540px;
+  }
+
+  .tour-station-card[data-visible='true'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ambient-dust-canvas {
+    display: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .flash-glow,
+  .rule-sweep,
+  .keeper-wash {
+    display: none;
+  }
+
+  .flash-card,
+  .ar-card,
+  .protocol-pill,
+  .epoch-panel,
+  .predict-glass {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Disable hover-only flashlight on touch screens */
+@media (hover: none), (pointer: coarse) {
+  .flash-glow {
+    display: none !important;
+  }
+}

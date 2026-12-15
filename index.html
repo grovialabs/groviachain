@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GROVIA · Living Keeper Launchpad on Robinhood Chain</title>
+    <meta
+      name="description"
+      content="Every coin launched on GROVIA grows an on-chain keeper that routes creator fees into verified stock reserves, burns supply, drops holder gifts, and seals every move in a public SHA-256 receipt."
+    />
+    <link rel="preload" href="/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/spline-sans-mono-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-shell">
+      <div class="rails" aria-hidden="true"></div>
+      <div id="site-header"></div>
+
+      <main id="main-content">
+        <!-- BAND 01: SALTMERE 1:1 CANOPY HERO -->
+        <section class="hero-scene" id="grove" aria-label="GROVIA Canopy Hero">
+          <div class="hero">
+            <div class="hero-backdrop" aria-hidden="true">
+              <img
+                class="backdrop-dark"
+                src="/assets/grove-backdrop-dark.webp"
+                alt=""
+                width="1920"
+                height="1080"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <img
+                class="backdrop-light"
+                src="/assets/grove-backdrop-light.webp"
+                alt=""
+                width="1920"
+                height="1080"
+                decoding="async"
+              />
+            </div>
+
+            <div class="hero-webgl" id="hero-webgl" aria-label="Interactive 3D Living Coin-Tree specimen"></div>
+
+            <div class="hero-grid" aria-hidden="true"></div>
+
+            <!-- World-Space Spatial AR Readouts (design-spatial-ar-readouts, Saltmere inspect pin class) -->
+            <div class="ar-pins-layer" aria-label="3D specimen telemetry pins">
+              <button type="button" class="ar-pin" id="ar-pin-fruit" data-inspect-key="graft">
+                <span class="ar-pin-plus" aria-hidden="true">+</span>
+                <span>Inspect stock fruit</span>
+              </button>
+              <button type="button" class="ar-pin" id="ar-pin-roots" data-inspect-key="valve">
+                <span class="ar-pin-plus" aria-hidden="true">+</span>
+                <span>Inspect escrow roots</span>
+              </button>
+              <button type="button" class="ar-pin" id="ar-pin-burn" data-inspect-key="burn">
+                <span class="ar-pin-plus" aria-hidden="true">+</span>
+                <span>Inspect canopy burn</span>
+              </button>
+            </div>
+
+            <!-- Hero Copy Top-Left (Visible at ms 0, zero blank paint delay) -->
+            <div class="hero-copy">
+              <h1 class="hero-h1">
+                Every coin grows<br />
+                a <span class="accent-word">living keeper</span>
+              </h1>
+              <p class="hero-lead">
+                Creator fees feed a hard-capped keeper that collects real stock tokens, trims rallies, burns supply, and seals each move in a public SHA-256 receipt while the crowd forecasts what comes next.
+              </p>
+            </div>
+
+            <!-- 2 Draggable Frosted Glass AR Cards (Right Side, Saltmere 1:1) -->
+            <div class="hero-cards" aria-label="Live grove telemetry cards">
+              <article class="ar-card" data-draggable="true" tabindex="0" aria-label="Hourly Forecast Round card. Drag or use arrow keys to reposition, Home to reset.">
+                <div class="ar-card-head">
+                  <span class="ar-card-title">Hourly<br />Round</span>
+                  <div class="ar-card-controls">
+                    <span class="mono" style="font-size:11px" aria-hidden="true">:::</span>
+                    <button type="button" class="ar-card-open" data-inspect-key="support" aria-label="Inspect hourly keeper rules">&#8599;</button>
+                  </div>
+                </div>
+                <div class="ar-card-viz" aria-hidden="true">
+                  <svg width="64" height="64" viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(214,229,210,0.16)" stroke-width="3.5" />
+                    <circle
+                      id="round-ring-progress"
+                      cx="32"
+                      cy="32"
+                      r="26"
+                      fill="none"
+                      stroke="#e3b34c"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                      transform="rotate(-90 32 32)"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <div class="ar-card-value" data-round-timer>26:00</div>
+                  <div class="ar-card-sub">
+                    <span id="ar-leading-sub">Fruit Graft 41%</span>
+                    <span class="status-tag" id="ar-round-badge" data-state="simulation">SIMULATION</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="ar-card" data-draggable="true" tabindex="0" aria-label="Stock Fruit Reserve and Escrow card. Drag or use arrow keys to reposition, Home to reset.">
+                <div class="ar-card-head">
+                  <span class="ar-card-title">Stock Fruit<br />Reserve</span>
+                  <div class="ar-card-controls">
+                    <span class="mono" style="font-size:11px" aria-hidden="true">:::</span>
+                    <button type="button" class="ar-card-open" data-inspect-key="graft" aria-label="Inspect stock reserve vault">&#8599;</button>
+                  </div>
+                </div>
+                <div class="ar-card-viz" aria-hidden="true">
+                  <svg width="118" height="36" viewBox="0 0 118 36" fill="none">
+                    <path d="M2 28 L22 24 L40 26 L60 16 L80 18 L98 9 L116 6" stroke="#7ee0a4" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="116" cy="6" r="3" fill="#e3b34c" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="ar-card-value" id="ar-reserve-val">$42,850</div>
+                  <div class="ar-card-sub">
+                    <span id="ar-escrow-sub">Escrow 3.84 ETH</span>
+                    <span class="status-tag" id="ar-reserve-badge" data-state="simulation">SIMULATION</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Hero Bottom-Left Inline Action & Verifiable Proof Bar -->
+            <div class="hero-actions">
+              <div class="hero-cta-row">
+                <button type="button" class="hero-primary-btn" id="hero-cast-btn">
+                  <span class="hero-btn-disc" aria-hidden="true">&#8250;</span>
+                  <span>Cast Round Forecast</span>
+                </button>
+                <div class="hero-quick-moves" role="group" aria-label="Select next keeper move">
+                  <button type="button" class="move-chip" data-move-choice="Root Support" aria-pressed="false">Support</button>
+                  <button type="button" class="move-chip" data-move-choice="Canopy Trim" aria-pressed="false">Trim</button>
+                  <button type="button" class="move-chip" data-move-choice="Fruit Graft" aria-pressed="true">Graft</button>
+                  <button type="button" class="move-chip" data-move-choice="Deadwood Burn" aria-pressed="false">Burn</button>
+                  <button type="button" class="move-chip" data-move-choice="Harvest Drop" aria-pressed="false">Drop</button>
+                </div>
+              </div>
+              <div class="hero-proof-bar">
+                <span class="status-tag" data-config-status-chip data-state="simulation"><span class="status-dot" aria-hidden="true"></span>SIMULATION</span>
+                <span>Latest receipt <strong class="hero-proof-hash" id="hero-latest-hash">#0418 · 0x9f2a...4c1e</strong></span>
+                <button type="button" class="hero-proof-verify" id="hero-verify-btn">Verify SHA-256</button>
+                <span id="hero-proof-status" class="mono" style="color:var(--grove-fruit)"></span>
+              </div>
+              <div id="telemetry-degraded-note" class="mono" style="font-size:11.5px;color:var(--grove-ember)" hidden></div>
+            </div>
+
+            <!-- Hero Bottom-Right Specimen Switcher + Pause Motion -->
+            <div class="specimen-nav" role="group" aria-label="3D specimen switcher and motion control">
+              <button type="button" class="specimen-btn" id="specimen-prev" aria-label="Previous 3D specimen">&lt;</button>
+              <output class="specimen-label" id="specimen-output">Coin-Tree Canopy</output>
+              <button type="button" class="specimen-btn" id="specimen-next" aria-label="Next 3D specimen">&gt;</button>
+              <span class="specimen-divider" aria-hidden="true"></span>
+              <button type="button" class="specimen-btn" id="specimen-pause" aria-pressed="false" aria-label="Pause motion">||</button>
+            </div>
+          </div>
+
+          <!-- MOIRALOOM PINNED SCROLL-SCRUBBED TRACKING SHOT + JATTE DOLLY-INTO-COIN FINALE -->
+          <div class="grove-tour" id="grove-tour" aria-label="Three-station grove tracking shot">
+            <div class="grove-tour-sticky">
+              <div class="grove-tour-canvas" id="tour-webgl" aria-label="3D Grove three-station tracking panorama"></div>
+              <div class="tour-canopy-fg" aria-hidden="true"></div>
+              <div class="tour-dissolve-veil" aria-hidden="true"></div>
+
+              <div class="tour-hud">
+                <div class="tour-top-bar">
+                  <div class="tour-progress-rail" role="group" aria-label="Grove tour stations">
+                    <button type="button" class="tour-firefly" data-active="true" aria-pressed="true">
+                      <span class="tour-firefly-dot" aria-hidden="true"></span>
+                      <span>01 Sapling</span>
+                    </button>
+                    <button type="button" class="tour-firefly" data-active="false" aria-pressed="false">
+                      <span class="tour-firefly-dot" aria-hidden="true"></span>
+                      <span>02 Keeper</span>
+                    </button>
+                    <button type="button" class="tour-firefly" data-active="false" aria-pressed="false">
+                      <span class="tour-firefly-dot" aria-hidden="true"></span>
+                      <span>03 Sealed Coin</span>
+                    </button>
+                  </div>
+                  <button type="button" class="tour-skip-btn" id="tour-skip-btn">Skip tour &#8595;</button>
+                </div>
+
+                <div class="tour-cards-stage">
+                  <article class="tour-station-card" data-side="left" data-visible="true">
+                    <div class="tour-station-kicker">Station 01 · Creator Fee Roots</div>
+                    <h3>Every swap feeds the sapling escrow</h3>
+                    <p>When a coin launches on Pons, creator fees stream directly into its dedicated on-chain escrow well. Watchers inspect the live balance before a single move executes.</p>
+                    <div class="tour-station-metric">
+                      <span>Escrow routing</span>
+                      <strong>100% on-chain · Hard capped</strong>
+                    </div>
+                  </article>
+
+                  <article class="tour-station-card" data-side="right" data-visible="false">
+                    <div class="tour-station-kicker">Station 02 · The Lantern Keeper</div>
+                    <h3>Instant daily moves, zero wash beats</h3>
+                    <p>Without waiting for quantum draws, the keeper tends real order flow: supporting dips, trimming rallies, grafting NVDA and SPY stock tokens, burning deadwood, and dropping holder gifts.</p>
+                    <div class="tour-station-metric">
+                      <span>Execution rule</span>
+                      <strong>Real trades only · No beat loops</strong>
+                    </div>
+                  </article>
+
+                  <article class="tour-station-card" data-side="finale" data-visible="false">
+                    <div class="tour-station-kicker">Station 03 · Sealed Stock Coin &amp; Quantum Epoch</div>
+                    <h3>Dolly into the cryptographic seal</h3>
+                    <p>Every keeper action links to the previous SHA-256 hash. Once every 24 hours, a single ANU vacuum draw determines the macro epoch move while the crowd scores on accuracy.</p>
+                    <div class="tour-station-metric">
+                      <span>Receipt ledger</span>
+                      <strong>Re-verifiable client-side</strong>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROTOCOL ARCHITECTURE STRIP (Replaces fictional partner logos) -->
+          <div class="protocol-strip" id="protocol-strip">
+            <div class="wrap protocol-strip-grid">
+              <a class="protocol-pill" href="#roots">
+                <div class="protocol-pill-top">
+                  <span class="protocol-pill-title">Pons Launchpad</span>
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                </div>
+                <span class="protocol-pill-sub">Robinhood Chain · 1 keeper / coin</span>
+              </a>
+              <a class="protocol-pill" href="#keeper">
+                <div class="protocol-pill-top">
+                  <span class="protocol-pill-title">Instant Keeper</span>
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                </div>
+                <span class="protocol-pill-sub">5 daily capped fee moves</span>
+              </a>
+              <a class="protocol-pill" href="#keeper">
+                <div class="protocol-pill-top">
+                  <span class="protocol-pill-title">Stock Fruit Reserve</span>
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                </div>
+                <span class="protocol-pill-sub">Beacon-verified NVDA &amp; SPY</span>
+              </a>
+              <a class="protocol-pill" href="#epoch">
+                <div class="protocol-pill-top">
+                  <span class="protocol-pill-title">ANU Quantum Epoch</span>
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                </div>
+                <span class="protocol-pill-sub">Scheduled sim · 1 draw / 24h</span>
+              </a>
+              <a class="protocol-pill" href="#receipts">
+                <div class="protocol-pill-top">
+                  <span class="protocol-pill-title">SHA-256 Receipts</span>
+                  <span class="status-tag" data-state="live">LIVE</span>
+                </div>
+                <span class="protocol-pill-sub">Client-side SHA-256 verifier</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 02: THREE ROOTS OF THE GROVE (Rebuilt to Hero / Tour / Receipt Studio Exhibit Class) -->
+        <section class="roots-section guide-frame" id="roots" aria-labelledby="roots-heading">
+          <div class="roots-wash" aria-hidden="true"></div>
+          <div class="guides" aria-hidden="true">
+            <div class="guide-diag">
+              <svg><line x1="0" y1="0" x2="100%" y2="100%"></line></svg>
+              <span class="guide-sq start"></span>
+              <span class="guide-sq end"></span>
+            </div>
+            <div class="guide-diag right">
+              <svg><line x1="0" y1="0" x2="100%" y2="100%"></line></svg>
+              <span class="guide-sq start"></span>
+              <span class="guide-sq end"></span>
+            </div>
+          </div>
+
+          <div class="wrap">
+            <div class="roots-header reveal-up">
+              <div>
+                <span class="eyebrow">:: Three Roots of the Grove ::</span>
+                <h2 class="section-h2" id="roots-heading">Hard Caps, Live Escrow, Real Flow</h2>
+              </div>
+              <p class="roots-header-note">
+                Three immutable contract constraints separate every GROVIA coin keeper from opaque creator wallets and synthetic volume bots.
+              </p>
+            </div>
+
+            <div class="roots-grid">
+              <article class="flash-card root-pillar">
+                <div class="flash-glow" aria-hidden="true"></div>
+                <div class="pillar-head">
+                  <span class="pillar-index mono">ROOT 01</span>
+                  <span class="status-tag" data-state="planned"><span class="status-dot" aria-hidden="true"></span>SPEC · ON-CHAIN</span>
+                </div>
+                <div class="pillar-stage">
+                  <canvas data-obj-kind="pillar-escrow" data-obj-id="pillar-escrow" width="420" height="260" aria-label="3D Hydrostatic Fee Escrow Sight-Glass"></canvas>
+                  <div class="pillar-stage-meta">
+                    <span>HYDROSTATIC ESCROW</span>
+                    <span>100% FEE ROUTE</span>
+                  </div>
+                </div>
+                <div class="pillar-copy">
+                  <h3>Creator fees feed the tree</h3>
+                  <p>Every swap routes creator fees directly into the coin keeper escrow with live queryable balance visibility.</p>
+                </div>
+                <div class="pillar-foot">
+                  <span class="mono pillar-rule-note">0% opaque creator siphon</span>
+                  <button type="button" class="turn-btn" data-turn-obj="pillar-escrow">Turn 3D</button>
+                </div>
+              </article>
+
+              <article class="flash-card root-pillar">
+                <div class="flash-glow" aria-hidden="true"></div>
+                <div class="pillar-head">
+                  <span class="pillar-index mono">ROOT 02</span>
+                  <span class="status-tag" data-state="planned"><span class="status-dot" aria-hidden="true"></span>HARD-CAPPED</span>
+                </div>
+                <div class="pillar-stage">
+                  <canvas data-obj-kind="pillar-caps" data-obj-id="pillar-caps" width="420" height="260" aria-label="3D Vernier Hard-Cap Micrometer Lock"></canvas>
+                  <div class="pillar-stage-meta">
+                    <span>VERNIER CAP LOCK</span>
+                    <span>35% MAX / 24H</span>
+                  </div>
+                </div>
+                <div class="pillar-copy">
+                  <h3>Hard caps lock every keeper</h3>
+                  <p>Per-move spending ceilings, slippage limits, and daily treasury caps live inside immutable contract storage.</p>
+                </div>
+                <div class="pillar-foot">
+                  <span class="mono pillar-rule-note">0 admin escrow drain</span>
+                  <button type="button" class="turn-btn" data-turn-obj="pillar-caps">Turn 3D</button>
+                </div>
+              </article>
+
+              <article class="flash-card root-pillar">
+                <div class="flash-glow" aria-hidden="true"></div>
+                <div class="pillar-head">
+                  <span class="pillar-index mono">ROOT 03</span>
+                  <span class="status-tag" data-state="live"><span class="status-dot" aria-hidden="true"></span>CHARTER RULE</span>
+                </div>
+                <div class="pillar-stage">
+                  <canvas data-obj-kind="pillar-charter" data-obj-id="pillar-charter" width="420" height="260" aria-label="3D Brass Assay Zero-Wash Balance"></canvas>
+                  <div class="pillar-stage-meta">
+                    <span>ASSAY BALANCE</span>
+                    <span>ZERO WASH BEATS</span>
+                  </div>
+                </div>
+                <div class="pillar-copy">
+                  <h3>Zero synthetic wash beats</h3>
+                  <p>Charts move strictly on genuine market orders and capped keeper actions. Artificial volume loops are banned by charter.</p>
+                </div>
+                <div class="pillar-foot">
+                  <span class="mono pillar-rule-note">Spot order flow only</span>
+                  <button type="button" class="turn-btn" data-turn-obj="pillar-charter">Turn 3D</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION RULE #2 (Dot-Matrix Band Dissolve: Roots -> Keeper) -->
+        <div class="section-rule rule-east" data-particles="spores" data-dissolve="loam-emerald" aria-hidden="true">
+          <div class="rule-hatch"></div>
+          <div class="rule-diag-single"></div>
+          <div class="rule-sweep"></div>
+          <canvas class="rule-particles"></canvas>
+          <canvas class="rule-dot-dissolve"></canvas>
+        </div>
+
+        <!-- BAND 03: KEEPER ACTIONS, SALTMERE ASYMMETRIC 4-COLUMN EXHIBIT GRID -->
+        <section class="keeper-section" id="keeper" aria-labelledby="keeper-heading">
+          <div class="keeper-wash" aria-hidden="true"></div>
+          <div class="wrap">
+            <header class="section-header-center reveal-up">
+              <span class="eyebrow">:: Keeper Mechanics ::</span>
+              <h2 class="section-h2" id="keeper-heading">Five Moves, Sealed on Chain</h2>
+              <p class="section-lead">Daily instant keeper moves execute from creator fee escrow without waiting for quantum draws. Click any instrument to inspect its cap math.</p>
+            </header>
+
+            <div class="keeper-grid">
+              <!-- 2x2 Flagship Exhibit -->
+              <article class="flash-card exhibit-card span-2x2">
+                <div class="flash-glow" aria-hidden="true"></div>
+                <div class="exhibit-top">
+                  <div>
+                    <h3>Fruit Graft (NVDA &amp; SPY)</h3>
+                    <p>Converts accumulated creator fees into beacon-verified stock tokens held transparently in the coin public reserve.</p>
+                  </div>
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                </div>
+                <div class="exhibit-stage">
+                  <canvas data-obj-kind="keeper-graft" data-obj-id="keeper-graft" width="520" height="360" aria-label="3D Equity Fruit Graft dial"></canvas>
+                  <div class="exhibit-plate-meta">
+                    <span>BEACON CHECK · NVDA / SPY</span>
+                    <span>CAP 25% / MOVE</span>
+                  </div>
+                </div>
+                <div class="exhibit-foot">
+                  <span class="mono" style="font-size:11.5px;color:var(--grove-quiet)">Limit: Reverts on unverified stock clones</span>
+                  <button type="button" class="exhibit-inspect-btn" data-inspect-key="graft">Inspect cap math &#8599;</button>
+                </div>
+              </article>
+
+              <!-- 2x1 Top Right -->
+              <article class="flash-card exhibit-card span-2x1">
+                <div class="flash-glow" aria-hidden="true"></div>
+                <div class="exhibit-top">
+                  <div>
+                    <h3>Root Support (Dip Buyback)</h3>
+                    <p>Deploys capped escrow slices into verified drawdowns with a strict 45-minute cooldown.</p>
+                  </div>
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                </div>
+                <div class="exhibit-stage">
+                  <canvas data-obj-kind="keeper-support" data-obj-id="keeper-support" width="420" height="210" aria-label="3D Root Support anchor"></canvas>
+                  <div class="exhibit-plate-meta">
+                    <span>DRAWDOWN TRIGGER</span>
+                    <span>MAX 15% ESCROW</span>
+                  </div>
+                </div>
+                <div class="exhibit-foot">
+                  <span class="mono" style="font-size:11.5px;color:var(--grove-quiet)">Zero paired wash orders</span>
+                  <button type="button" class="exhibit-inspect-btn" data-inspect-key="support">Inspect move &#8599;</button>
+                </div>
+              </article>
+
+              <!-- 1x1 Middle Right A -->
+              <article class="flash-card exhibit-card span-1x1">
+                <div class="flash-glow" aria-hidden="true"></div>
+                <div class="exhibit-top">
+                  <div>
+                    <h3>Canopy Trim</h3>
+                    <p>Partial rally trim refilling stock reserve and gift pools.</p>
+                  </div>
+                </div>
+                <div class="exhibit-stage">
+                  <canvas data-obj-kind="keeper-trim" data-obj-id="keeper-trim" width="240" height="200" aria-label="3D Canopy Trim bronze shear"></canvas>
+                  <div class="exhibit-plate-meta">
+                    <span>MAX 8% BAL</span>
+                    <span>SLIP &lt; 1.5%</span>
+                  </div>
+                </div>
+                <div class="exhibit-foot">
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                  <button type="button" class="exhibit-inspect-btn" data-inspect-key="trim">Inspect &#8599;</button>
+                </div>
+              </article>
+
+              <!-- 1x1 Middle Right B -->
+              <article class="flash-card exhibit-card span-1x1">
+                <div class="flash-glow" aria-hidden="true"></div>
+                <div class="exhibit-top">
+                  <div>
+                    <h3>Deadwood Burn</h3>
+                    <p>Permanent supply reduction sent to the dead sink.</p>
+                  </div>
+                </div>
+                <div class="exhibit-stage">
+                  <canvas data-obj-kind="keeper-burn" data-obj-id="keeper-burn" width="240" height="200" aria-label="3D Deadwood Burn ember core"></canvas>
+                  <div class="exhibit-plate-meta">
+                    <span>0x000...dEaD</span>
+                    <span>IRREVERSIBLE</span>
+                  </div>
+                </div>
+                <div class="exhibit-foot">
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                  <button type="button" class="exhibit-inspect-btn" data-inspect-key="burn">Inspect &#8599;</button>
+                </div>
+              </article>
+
+              <!-- 2x1 Bottom Left -->
+              <article class="flash-card exhibit-card span-2x1">
+                <div class="flash-glow" aria-hidden="true"></div>
+                <div class="exhibit-top">
+                  <div>
+                    <h3>Harvest Drop (Holder Gifts)</h3>
+                    <p>Distributes fractional stock tokens and fee rewards to eligible holders and fresh buyers.</p>
+                  </div>
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                </div>
+                <div class="exhibit-stage">
+                  <canvas data-obj-kind="keeper-drop" data-obj-id="keeper-drop" width="420" height="200" aria-label="3D Harvest Drop seed capsule"></canvas>
+                  <div class="exhibit-plate-meta">
+                    <span>MERKLE CLAIM</span>
+                    <span>CAP 12% DAILY FEE</span>
+                  </div>
+                </div>
+                <div class="exhibit-foot">
+                  <span class="mono" style="font-size:11.5px;color:var(--grove-quiet)">Duration-weighted snapshots</span>
+                  <button type="button" class="exhibit-inspect-btn" data-inspect-key="drop">Inspect move &#8599;</button>
+                </div>
+              </article>
+
+              <!-- 2x1 Bottom Right -->
+              <article class="flash-card exhibit-card span-2x1">
+                <div class="flash-glow" aria-hidden="true"></div>
+                <div class="exhibit-top">
+                  <div>
+                    <h3>Fee Escrow &amp; Hard-Cap Valve</h3>
+                    <p>Queryable escrow balance telemetry paired with immutable on-chain daily spending ceilings.</p>
+                  </div>
+                  <span class="status-tag" data-state="planned">PLANNED</span>
+                </div>
+                <div class="exhibit-stage">
+                  <canvas data-obj-kind="keeper-valve" data-obj-id="keeper-valve" width="420" height="200" aria-label="3D Fee Escrow metering valve"></canvas>
+                  <div class="exhibit-plate-meta">
+                    <span>DAILY CEILING 35%</span>
+                    <span>0 ADMIN DRAIN</span>
+                  </div>
+                </div>
+                <div class="exhibit-foot">
+                  <span class="mono" style="font-size:11.5px;color:var(--grove-quiet)">Public parameter changelog on /contracts</span>
+                  <button type="button" class="exhibit-inspect-btn" data-inspect-key="valve">Inspect valve &#8599;</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION RULE #3 (Dot-Matrix Band Dissolve: Keeper -> Cycle) -->
+        <div class="section-rule" data-dissolve="loam-emerald" aria-hidden="true">
+          <div class="rule-hatch"></div>
+          <div class="rule-diag-single"></div>
+          <div class="rule-sweep"></div>
+          <canvas class="rule-dot-dissolve"></canvas>
+        </div>
+
+        <!-- BAND 04: THE GROVE CYCLE 2m TOPOGRAPHIC CONTOUR ATLAS -->
+        <section class="atlas-section" id="cycle" aria-labelledby="cycle-heading">
+          <div class="wrap">
+            <header class="section-header-center reveal-up">
+              <span class="eyebrow">:: Grove Cycle ::</span>
+              <h2 class="section-h2" id="cycle-heading">From Launch to Quantum Epoch</h2>
+              <p class="section-lead">Follow how every Pons coin moves across five verifiable stages along the grove elevation route.</p>
+            </header>
+          </div>
+
+          <div class="atlas-sheet">
+            <canvas class="atlas-canvas" id="atlas-canvas" aria-label="2 meter elevation contour map of the Grove Cycle"></canvas>
+            <div class="atlas-legend">2 m contours · Fee &amp; receipt trail · Select stage</div>
+
+            <div class="atlas-stations" role="group" aria-label="Grove Cycle stages">
+              <button type="button" class="atlas-node" aria-pressed="true">
+                <span class="atlas-node-pin" aria-hidden="true"></span>
+                <span class="atlas-node-code">01</span>
+                <span class="atlas-node-title">Plant</span>
+              </button>
+              <button type="button" class="atlas-node" aria-pressed="false">
+                <span class="atlas-node-pin" aria-hidden="true"></span>
+                <span class="atlas-node-code">02</span>
+                <span class="atlas-node-title">Feed</span>
+              </button>
+              <button type="button" class="atlas-node" aria-pressed="false">
+                <span class="atlas-node-pin" aria-hidden="true"></span>
+                <span class="atlas-node-code">03</span>
+                <span class="atlas-node-title">Forecast</span>
+              </button>
+              <button type="button" class="atlas-node" aria-pressed="false">
+                <span class="atlas-node-pin" aria-hidden="true"></span>
+                <span class="atlas-node-code">04</span>
+                <span class="atlas-node-title">Tend</span>
+              </button>
+              <button type="button" class="atlas-node" aria-pressed="false">
+                <span class="atlas-node-pin" aria-hidden="true"></span>
+                <span class="atlas-node-code">05</span>
+                <span class="atlas-node-title">Epoch</span>
+              </button>
+            </div>
+
+            <div class="atlas-detail-bar" aria-live="polite">
+              <div class="atlas-detail-copy">
+                <h3 id="atlas-detail-title">01 PLANT · Pons Launch &amp; Keeper Bind</h3>
+                <p id="atlas-detail-desc">A coin launches on Pons (Robinhood Chain) and binds an immutable keeper contract as its creator-fee recipient.</p>
+                <p class="atlas-limit-line" id="atlas-detail-limit">Limit: Creator fee routing is locked at coin creation; keepers cannot siphon user LP.</p>
+              </div>
+              <div class="atlas-arrows">
+                <button type="button" class="atlas-arrow-btn" id="atlas-prev" aria-label="Previous stage">&lt;</button>
+                <button type="button" class="atlas-arrow-btn" id="atlas-next" aria-label="Next stage">&gt;</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION RULE #4 (Dot-Matrix Band Dissolve: Cycle -> Receipts) -->
+        <div class="section-rule rule-east" data-dissolve="loam-emerald" aria-hidden="true">
+          <div class="rule-hatch"></div>
+          <div class="rule-diag-single"></div>
+          <div class="rule-sweep"></div>
+          <canvas class="rule-dot-dissolve"></canvas>
+        </div>
+
+        <!-- BAND 05: PUBLIC RECEIPT LEDGER, 12-COL ASYMMETRIC GRID -->
+        <section class="receipts-section" id="receipts" aria-labelledby="receipts-heading">
+          <div class="wrap">
+            <div class="section-header-split reveal-up">
+              <div>
+                <span class="eyebrow">:: Public Receipts ::</span>
+                <h2 class="section-h2" id="receipts-heading">Every Move, Chained and Verifiable</h2>
+                <div id="receipts-source-meta" class="mono" style="margin-top:12px;font-size:12px;color:var(--grove-quiet);display:flex;align-items:center;gap:10px;flex-wrap:wrap"></div>
+              </div>
+              <label class="receipt-search-wrap" for="receipt-search-input">
+                <span class="sr-only">Filter receipts by move, coin, or hash</span>
+                <input id="receipt-search-input" type="search" placeholder="Filter move, coin, or hash" />
+                <span class="kbd-hint">Ctrl K</span>
+              </label>
+            </div>
+
+            <div class="receipts-grid" id="receipts-grid"></div>
+          </div>
+        </section>
+
+        <!-- SECTION RULE #5 (Polarity-Flip Dot-Matrix Dissolve: Deep Loam -> Morning Clearing) -->
+        <div class="section-rule" data-particles="spores" data-dissolve="loam-to-clearing" aria-hidden="true">
+          <div class="rule-hatch"></div>
+          <div class="rule-diag-single"></div>
+          <div class="rule-sweep"></div>
+          <canvas class="rule-particles"></canvas>
+          <canvas class="rule-dot-dissolve"></canvas>
+        </div>
+
+        <!-- BAND 06: PROTOCOL CHARTER, ONE POLARITY FLIP BAND (Morning Clearing) -->
+        <section class="charter-section" id="charter" aria-labelledby="charter-heading">
+          <div class="wrap charter-split">
+            <div>
+              <span class="charter-eyebrow">:: Protocol Charter ::</span>
+              <h2 class="sr-only" id="charter-heading">Protocol Charter</h2>
+              <blockquote class="charter-quote">
+                "No keeper moves in the dark. Every trade leaves a hash anyone can re-check."
+              </blockquote>
+              <div class="charter-seal-row">
+                <img
+                  class="charter-seal-img"
+                  src="/assets/charter-brush-seal.webp"
+                  alt="Dry-brush botanical charter seal"
+                  width="68"
+                  height="68"
+                  loading="lazy"
+                />
+                <div class="charter-meta">
+                  <strong>GROVIA Keeper Specification v1 · Robinhood Chain</strong>
+                  <span>Hard treasury caps enforced on-chain · Zero synthetic wash-trading beats</span>
+                  <span>Independent external security audit: PLANNED (not yet audited)</span>
+                </div>
+              </div>
+              <div class="charter-links">
+                <a class="charter-link-btn" href="/contracts">Verify Anti-Clone Contracts</a>
+                <a class="charter-link-btn outline" href="/docs">Read Protocol Docs</a>
+              </div>
+            </div>
+
+            <div class="macro-plate">
+              <canvas data-obj-kind="macro-cutting" data-obj-id="macro-cutting" width="560" height="440" aria-label="3D Macro Stock-Fruit Cedar Cutting"></canvas>
+              <div class="macro-plate-caption">
+                <span>SPECIMEN PLATE 06 · CEDAR &amp; EQUITY FRUIT</span>
+                <span>HOVER TO INSPECT</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION RULE #6 (Polarity-Flip Dot-Matrix Dissolve: Morning Clearing -> Quantum Epoch) -->
+        <div class="section-rule rule-east" data-dissolve="clearing-to-loam" aria-hidden="true">
+          <div class="rule-hatch"></div>
+          <div class="rule-diag-single"></div>
+          <div class="rule-sweep"></div>
+          <canvas class="rule-dot-dissolve"></canvas>
+        </div>
+
+        <!-- BAND 07: DAILY ANU QUANTUM EPOCH & HARD CAPS, RAISED 3D RELIEF + SEISMIC WAVE -->
+        <section class="epoch-section" id="epoch" aria-labelledby="epoch-heading">
+          <canvas class="relief-canvas" id="relief-canvas" aria-label="Interactive 3D topographic relief valley. Press to trigger a quantum seismic particle wave."></canvas>
+
+          <div class="epoch-wrap">
+            <div class="epoch-panel">
+              <div class="epoch-head-row">
+                <div>
+                  <span class="eyebrow">:: Quantum Epoch &amp; Guardrails ::</span>
+                  <h2 class="section-h2" id="epoch-heading" style="font-size:clamp(28px,2.5vw,38px)">Daily ANU Draw &amp; Caps</h2>
+                </div>
+                <div class="epoch-seal-wrap" title="Dot-matrix Quantum Epoch schedule seal">
+                  <canvas
+                    class="dot-seal-canvas epoch-dot-seal"
+                    id="epoch-dot-seal"
+                    width="72"
+                    height="72"
+                    aria-label="Dot-matrix seal for daily ANU Quantum Epoch"
+                  ></canvas>
+                  <span class="receipt-seal-code mono">EPOCH</span>
+                </div>
+              </div>
+
+              <div class="epoch-countdown-box">
+                <div>
+                  <div class="mono" style="font-size:11px;color:var(--grove-quiet);text-transform:uppercase">Next Daily ANU Epoch (Sim Schedule)</div>
+                  <div class="epoch-timer" data-epoch-timer>08:14:00</div>
+                </div>
+                <span class="status-tag" data-state="planned"><span class="status-dot" aria-hidden="true"></span>PLANNED · 1 / 24H</span>
+              </div>
+
+              <div class="epoch-accordion">
+                <details open>
+                  <summary>
+                    <span>Daily ANU Vacuum Draw</span>
+                    <span class="acc-val">Planned · Sim schedule</span>
+                  </summary>
+                  <p>Currently running as a scheduled 24-hour simulation countdown until mainnet contracts deploy. Once live, one verified ANU optical vacuum measurement runs per daily epoch to select the macro move (Mega Burn, Stock Graft, or Harvest Drop) while daily keeper trades stay instant and quota-safe.</p>
+                </details>
+                <details>
+                  <summary>
+                    <span>On-Chain Hard Treasury Caps</span>
+                    <span class="acc-val">Enforced</span>
+                  </summary>
+                  <p>Per-move limits, slippage ceilings, cooldown windows, and a 35% daily spend cap live in contract storage. Admin accounts hold zero withdrawal permissions over keeper escrow or stock reserves.</p>
+                </details>
+                <details>
+                  <summary>
+                    <span>Clone &amp; Reserve Beacon Guard</span>
+                    <span class="acc-val">Bytecode check</span>
+                  </summary>
+                  <p>Stock token reserves (NVDA, SPY) verify shared beacon proxy bytecode rather than ticker strings, blocking look-alike clones. Check every official address on <a href="/contracts" style="color:var(--grove-fruit)">/contracts</a>.</p>
+                </details>
+              </div>
+
+              <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <span class="epoch-pulse-hint" style="margin:0">Press the valley terrain to pulse a 1.5s wave.</span>
+                <button type="button" class="turn-btn" id="epoch-pulse-btn">Pulse wave</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION RULE #7 (Dot-Matrix Band Dissolve: Epoch -> Crowd Forecast) -->
+        <div class="section-rule" data-dissolve="epoch-seam" aria-hidden="true">
+          <div class="rule-hatch"></div>
+          <div class="rule-diag-single"></div>
+          <div class="rule-sweep"></div>
+          <canvas class="rule-dot-dissolve"></canvas>
+        </div>
+
+        <!-- BAND 08: HOURLY CROWD FORECAST CONSOLE & PUBLIC ACCURACY LEADERBOARD -->
+        <section class="predict-section" id="predict" aria-labelledby="predict-heading">
+          <div class="predict-backdrop" aria-hidden="true">
+            <img src="/assets/grove-backdrop-dark.webp" alt="" width="1920" height="1080" loading="lazy" />
+          </div>
+
+          <div class="wrap">
+            <div class="predict-glass">
+              <div class="predict-calyx-col">
+                <span class="status-tag" data-config-status-chip data-state="simulation"><span class="status-dot" aria-hidden="true"></span>SIMULATION</span>
+                <canvas data-obj-kind="predict-calyx" data-obj-id="predict-calyx" width="320" height="260" aria-label="3D Golden Seed Calyx forecast wheel"></canvas>
+                <div class="mono" style="font-size:12px;color:var(--grove-soft);text-align:center">
+                  Ring closes in <strong style="color:var(--grove-fruit)" data-round-timer>26:00</strong>
+                </div>
+              </div>
+
+              <div class="predict-form-col">
+                <div>
+                  <span class="eyebrow">:: Crowd Forecast ::</span>
+                  <h2 class="section-h2" id="predict-heading" style="font-size:clamp(28px,3vw,44px)">Call the Keeper's Next Move</h2>
+                  <p class="section-lead" style="margin-top:10px">
+                    Lock your call before the hourly ring closes. Accurate callers climb the public grove leaderboard once the keeper seals its receipt.
+                  </p>
+                </div>
+
+                <div class="predict-moves-grid" role="group" aria-label="Choose predicted keeper move">
+                  <button type="button" class="predict-move-btn" data-move-choice="Root Support" aria-pressed="false">
+                    <strong>Support</strong>
+                    <span data-move-pct="Root Support">22%</span>
+                  </button>
+                  <button type="button" class="predict-move-btn" data-move-choice="Canopy Trim" aria-pressed="false">
+                    <strong>Trim</strong>
+                    <span data-move-pct="Canopy Trim">11%</span>
+                  </button>
+                  <button type="button" class="predict-move-btn" data-move-choice="Fruit Graft" aria-pressed="true">
+                    <strong>Graft</strong>
+                    <span data-move-pct="Fruit Graft">41%</span>
+                  </button>
+                  <button type="button" class="predict-move-btn" data-move-choice="Deadwood Burn" aria-pressed="false">
+                    <strong>Burn</strong>
+                    <span data-move-pct="Deadwood Burn">16%</span>
+                  </button>
+                  <button type="button" class="predict-move-btn" data-move-choice="Harvest Drop" aria-pressed="false">
+                    <strong>Drop</strong>
+                    <span data-move-pct="Harvest Drop">10%</span>
+                  </button>
+                </div>
+
+                <form class="predict-submit-row" id="forecast-form">
+                  <label for="forecast-handle" class="sr-only">Watcher handle or wallet tag</label>
+                  <input id="forecast-handle" class="predict-input" type="text" maxlength="32" placeholder="Your handle or 0x tag (optional)" />
+                  <button type="submit" class="predict-submit-btn">Lock Forecast</button>
+                </form>
+
+                <div id="forecast-feedback" class="mono" style="font-size:12px;color:var(--grove-fruit);min-height:18px" aria-live="polite"></div>
+
+                <div class="leaderboard-wrap">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <span class="mono" style="font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--grove-quiet)">Public Accuracy Leaderboard</span>
+                    <span class="status-tag" data-config-status-chip data-state="simulation"><span class="status-dot" aria-hidden="true"></span>SIMULATION</span>
+                  </div>
+                  <div class="leaderboard-list" id="leaderboard-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION RULE #8 (Estuary Spore Drift) -->
+        <div class="section-rule rule-east" data-particles="estuary" aria-hidden="true">
+          <div class="rule-hatch"></div>
+          <div class="rule-diag-single"></div>
+          <div class="rule-sweep"></div>
+          <canvas class="rule-particles"></canvas>
+        </div>
+      </main>
+
+      <!-- BAND 09: LIVING GROVE HORIZON FOOTER (Field-Station Editorial Layout, distinct from VAULTYOON) -->
+      <footer class="site-footer" id="footer">
+        <div class="wrap">
+          <div class="ca-strip">
+            <div class="ca-strip-info">
+              <span class="ca-strip-label" data-config-contract-label>OFFICIAL CONTRACT</span><span style="color:var(--grove-quiet)">:</span>
+              <strong class="ca-val" data-config-ca>Published here at launch</strong>
+              <span class="ca-ticker-pill" data-config-ticker-note>Ticker revealed at launch</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <button type="button" class="ca-copy-btn" data-copy-ca disabled>Copy disabled</button>
+              <a class="ca-copy-btn" data-explorer-ca href="/contracts" style="text-decoration:none;display:inline-flex;align-items:center">Anti-clone registry</a>
+            </div>
+          </div>
+
+          <div class="footer-editorial">
+            <div class="footer-colophon">
+              <a class="brand-link" href="#grove" aria-label="Back to GROVIA top">
+                <span>GROVIA</span>
+              </a>
+              <p class="footer-desc">
+                Living grove launchpad on Robinhood Chain. Every coin grows a hard-capped keeper that seals each move in public SHA-256 receipts.
+              </p>
+              <div class="theme-switcher" role="group" aria-label="Color theme preference">
+                <button type="button" class="theme-opt" data-theme-opt="system" aria-pressed="false">System</button>
+                <button type="button" class="theme-opt" data-theme-opt="light" aria-pressed="false">Light</button>
+                <button type="button" class="theme-opt" data-theme-opt="dark" aria-pressed="true">Dark</button>
+              </div>
+            </div>
+
+            <div class="footer-directory" id="site-footer-links"></div>
+          </div>
+        </div>
+
+        <div class="grove-horizon" aria-label="3D Living Grove Silhouette Horizon and Molten Gold GROVIA Wordmark">
+          <canvas id="horizon-canvas"></canvas>
+        </div>
+
+        <div class="footer-legal">
+          <span>&copy; 2026 GROVIA · Robinhood Chain · Zero synthetic wash trading</span>
+          <span>If an address is not listed on <a href="/contracts" style="color:var(--grove-fruit)">/contracts</a>, it is not GROVIA.</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- NATIVE <dialog> KEEPER INSPECTOR WITH PROJECT-SCAN-UI REVEAL -->
+    <dialog class="grove-dialog" id="grove-inspector" aria-labelledby="dlg-title">
+      <div class="dialog-scan-beam" aria-hidden="true"></div>
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <div class="eyebrow" id="dlg-eyebrow">KEEPER MECHANICS</div>
+            <h3 id="dlg-title" style="margin:6px 0 0;font-size:26px;font-weight:480">Fruit Graft</h3>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="status-tag" id="dlg-status" data-state="planned">PLANNED</span>
+            <button type="button" class="dialog-close" id="dlg-close" aria-label="Close inspector">Esc</button>
+          </div>
+        </div>
+        <p id="dlg-summary" style="margin:0;color:var(--grove-soft)"></p>
+        <div class="mono" id="dlg-cap" style="font-size:12px;color:var(--grove-ink)"></div>
+        <div class="mono" id="dlg-limit" style="font-size:12px;color:var(--grove-fruit)"></div>
+
+        <div class="sim-slider-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <label for="dlg-fee-slider" class="mono" style="font-size:12px;color:var(--grove-soft)">
+              Simulate Daily Creator Fee Escrow <span class="status-tag" data-state="simulation">SIMULATION</span>
+            </label>
+            <strong class="mono" id="dlg-fee-val" style="color:var(--grove-fruit)">$5,000</strong>
+          </div>
+          <input id="dlg-fee-slider" class="grove-range" type="range" min="500" max="50000" step="500" value="5000" style="--range-pct:9.09%" />
+          <div class="sim-kv-grid">
+            <div class="sim-kv">
+              <span>NVDA / SPY Graft</span>
+              <strong id="dlg-out-stock">$788</strong>
+            </div>
+            <div class="sim-kv">
+              <span>Root Support Cap</span>
+              <strong id="dlg-out-support">$438</strong>
+            </div>
+            <div class="sim-kv">
+              <span>Deadwood Burn</span>
+              <strong id="dlg-out-burn">$350</strong>
+            </div>
+          </div>
+          <span class="mono" style="font-size:11px;color:var(--grove-quiet)">Illustration bounded by the immutable 35% daily treasury spend ceiling.</span>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

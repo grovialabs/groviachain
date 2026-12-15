@@ -1,0 +1,408 @@
+/* Page shell, permanent framing rails, diagonal guides, and rhythmic .section-rule bands */
+
+.page-shell {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+/* Permanent outer vertical framing rails (Saltmere signature + align-diagonal-guides) */
+.rails {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.rails::before,
+.rails::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--grove-line);
+}
+
+.rails::before {
+  left: var(--rail-inset);
+}
+
+.rails::after {
+  right: var(--rail-inset);
+}
+
+/* Align-Diagonal-Guides overlay for framed sections */
+.guide-frame {
+  position: relative;
+}
+
+.guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  --g-outer: var(--rail-inset);
+  --g-inner: max(var(--edge), calc((100% - 1380px) / 2));
+}
+
+.guide-diag {
+  position: absolute;
+  top: 0;
+  left: calc(var(--g-outer) + 0.5px);
+  width: max(0px, calc(var(--g-inner) - var(--g-outer)));
+  height: 44px;
+  overflow: visible;
+}
+
+.guide-diag.right {
+  left: auto;
+  right: calc(var(--g-outer) + 0.5px);
+  transform: scaleX(-1);
+}
+
+.guide-diag svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.guide-diag line {
+  stroke: var(--grove-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.guide-sq {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--grove-line-strong);
+  background: var(--grove-ground);
+  transform: translate(-50%, -50%);
+}
+
+.guide-sq.start {
+  top: 0;
+  left: 0;
+}
+
+.guide-sq.end {
+  top: 100%;
+  left: 100%;
+}
+
+/* Main content wrap */
+.wrap {
+  width: var(--wrap-width);
+  max-width: 1380px;
+  margin-inline: auto;
+  position: relative;
+  z-index: 4;
+}
+
+/* Rhythmic Architectural .section-rule dividers (tightened to eliminate dead dark rectangles) */
+.section-rule {
+  position: relative;
+  width: 100%;
+  height: clamp(68px, 7.5vw, 108px);
+  border-top: 1px solid var(--grove-line);
+  border-bottom: 1px solid var(--grove-line);
+  overflow: hidden;
+  background: var(--grove-ground);
+  z-index: 4;
+  --seam-p: 0.5;
+}
+
+.section-rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent calc(var(--seam-p) * 100% - 18%),
+    rgba(227, 179, 76, 0.58) calc(var(--seam-p) * 100%),
+    transparent calc(var(--seam-p) * 100% + 18%)
+  );
+}
+
+.ambient-dust-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section-rule.rule-east .rule-hatch,
+.section-rule.rule-east .rule-sweep {
+  transform: scaleX(-1);
+}
+
+.rule-hatch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      -54deg,
+      transparent 0 18px,
+      rgba(214, 229, 210, 0.055) 18px 19px
+    );
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.2) 32%, transparent 56%);
+}
+
+[data-theme='light'] .rule-hatch {
+  background:
+    repeating-linear-gradient(
+      -54deg,
+      transparent 0 18px,
+      rgba(18, 27, 20, 0.07) 18px 19px
+    );
+}
+
+.rule-diag-single {
+  position: absolute;
+  right: var(--rail-inset);
+  top: 0;
+  bottom: 0;
+  width: 240px;
+  pointer-events: none;
+  border-left: 1px solid var(--grove-line);
+  transform: skewX(-28deg);
+  transform-origin: top right;
+  opacity: 0.65;
+}
+
+.rule-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    108deg,
+    transparent 34%,
+    rgba(227, 179, 76, 0.06) 48%,
+    rgba(242, 245, 239, 0.09) 50%,
+    rgba(47, 125, 79, 0.05) 53%,
+    transparent 66%
+  );
+  background-size: 240% 100%;
+  animation: ruleSweep 19s linear infinite;
+}
+
+.section-rule[data-off='true'] .rule-sweep,
+body[data-motion='paused'] .rule-sweep {
+  animation-play-state: paused;
+}
+
+@keyframes ruleSweep {
+  0% {
+    background-position: 140% 0;
+  }
+  100% {
+    background-position: -140% 0;
+  }
+}
+
+.rule-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.42;
+  z-index: 1;
+}
+
+/* Damped Dot-Matrix Band Transition Dissolve (Pass 5) */
+.rule-dot-dissolve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.section-rule[data-dissolve='loam-to-clearing'] {
+  background: linear-gradient(180deg, var(--grove-ground) 0%, rgba(15, 22, 17, 0.92) 60%, rgba(238, 242, 234, 0.14) 100%);
+}
+
+[data-theme='light'] .section-rule[data-dissolve='loam-to-clearing'] {
+  background: linear-gradient(180deg, var(--grove-ground) 0%, rgba(226, 232, 222, 0.92) 62%, rgba(12, 19, 14, 0.14) 100%);
+}
+
+.section-rule[data-dissolve='clearing-to-loam'] {
+  background: linear-gradient(180deg, rgba(238, 242, 234, 0.14) 0%, rgba(10, 16, 12, 0.92) 45%, #060907 100%);
+}
+
+[data-theme='light'] .section-rule[data-dissolve='clearing-to-loam'] {
+  background: linear-gradient(180deg, rgba(12, 19, 14, 0.16) 0%, rgba(223, 231, 218, 0.92) 45%, #dfe7da 100%);
+}
+
+/* Section Typography */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grove-fruit);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-h2 {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.75vw, 58px);
+  font-weight: 420;
+  line-height: 1.09;
+  letter-spacing: -0.032em;
+  color: var(--grove-ink);
+  font-variation-settings: 'opsz' 72;
+}
+
+.section-lead {
+  margin: 18px 0 0;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.54;
+  color: var(--grove-soft);
+  max-width: 56ch;
+}
+
+.section-header-center {
+  text-align: center;
+  padding: 76px 0 54px;
+  position: relative;
+}
+
+.section-header-center .section-lead {
+  margin-inline: auto;
+}
+
+.section-header-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 68px 0 40px;
+  flex-wrap: wrap;
+}
+
+/* Local Honesty Badges (R-09: strictly functional real states) */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  border: 1px solid var(--grove-line-strong);
+  color: var(--grove-soft);
+  background: rgba(15, 22, 17, 0.55);
+}
+
+[data-theme='light'] .status-tag {
+  background: rgba(231, 236, 226, 0.78);
+}
+
+.status-tag[data-state='live'] {
+  border-color: rgba(47, 125, 79, 0.55);
+  color: #7ee0a4;
+  background: rgba(47, 125, 79, 0.16);
+}
+
+[data-theme='light'] .status-tag[data-state='live'] {
+  color: #16522e;
+  background: rgba(31, 99, 59, 0.12);
+}
+
+.status-tag[data-state='planned'] {
+  border-color: var(--grove-line-strong);
+  color: var(--grove-quiet);
+}
+
+.status-tag[data-state='simulation'] {
+  border-color: rgba(227, 179, 76, 0.45);
+  color: var(--grove-fruit);
+  background: var(--grove-fruit-soft);
+}
+
+.status-tag[data-state='degraded'] {
+  border-color: rgba(217, 107, 67, 0.5);
+  color: var(--grove-ember);
+  background: rgba(217, 107, 67, 0.12);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Tablet / Small Laptop Intermediate State (640px - 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    --edge: 4%;
+    --rail-inset: 14px;
+    --wrap-width: calc(100% - 48px);
+  }
+
+  .guides {
+    display: none;
+  }
+
+  .section-rule {
+    height: clamp(92px, 14vw, 150px);
+  }
+}
+
+/* True Mobile 390px Reflow State */
+@media (max-width: 680px) {
+  :root {
+    --edge: 16px;
+    --rail-inset: 8px;
+    --wrap-width: calc(100% - 32px);
+  }
+
+  .rails::before,
+  .rails::after {
+    opacity: 0.45;
+  }
+
+  .section-rule {
+    height: 44px;
+  }
+
+  .rule-diag-single {
+    display: none;
+  }
+
+  .section-header-center {
+    padding: 28px 0 20px;
+    text-align: left;
+  }
+
+  .section-header-split {
+    padding: 28px 0 18px;
+    align-items: flex-start;
+  }
+
+  .section-h2 {
+    font-size: clamp(28px, 8.2vw, 38px);
+  }
+}

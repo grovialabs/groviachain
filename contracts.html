@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Official Contracts &amp; Anti-Clone Registry · GROVIA</title>
+    <meta name="description" content="Official GROVIA contract addresses on Robinhood Chain, bytecode eth_getCode verification, stock token beacon checks, and public parameter changelog." />
+  <link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to contracts registry</a>
+    <div class="page-shell">
+      <div class="rails" aria-hidden="true"></div>
+      <div id="site-header"></div>
+
+      <main id="main-content" class="subpage-main">
+        <div class="wrap">
+          <span class="eyebrow">:: Anti-Clone Registry ::</span>
+          <h1 class="section-h2" style="margin-top:12px">Official Contracts &amp; Reserve Verification</h1>
+          <p class="section-lead" style="margin-bottom:26px">
+            Verify every GROVIA contract address and stock token beacon on Robinhood Chain before interacting. All bytecode reads route through our cached server proxy with chain-ID verification.
+          </p>
+
+          <div class="contracts-banner" role="note">
+            <strong>ANTI-CLONE RULE:</strong> If an address is not listed on this page, it is not GROVIA. Official ticker: <strong data-config-ticker>Revealed at launch</strong>.
+          </div>
+
+          <section aria-labelledby="official-addresses-h2">
+            <h2 id="official-addresses-h2" style="font-size:24px;font-weight:480;margin:0 0 14px">Official Protocol Addresses</h2>
+            <div class="registry-table-wrap">
+              <table class="registry-table">
+                <thead>
+                  <tr>
+                    <th>Contract</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Bytecode (eth_getCode)</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="contracts-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section style="margin-top:52px" aria-labelledby="beacon-guard-h2">
+            <h2 id="beacon-guard-h2" style="font-size:24px;font-weight:480;margin:0 0 12px">Stock Reserve Beacon Guard (NVDA &amp; SPY)</h2>
+            <p style="color:var(--grove-soft);max-width:66ch;margin:0 0 18px">
+              Ticker names alone are trivial to clone on EVM chains. GROVIA keepers verify that any stock token entering a coin reserve implements the official Robinhood Chain shared beacon proxy bytecode rather than matching a symbol string.
+            </p>
+            <div class="registry-table-wrap">
+              <table class="registry-table">
+                <thead>
+                  <tr>
+                    <th>Reserve Asset</th>
+                    <th>Verification Method</th>
+                    <th>Clone Handling</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>NVDA Stock Token</strong></td>
+                    <td class="mono">ERC-1967 Beacon Slot + Bytecode Hash</td>
+                    <td>Reverts swap if beacon does not match official registry</td>
+                    <td><span class="status-tag" data-state="planned">PLANNED</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>SPY Stock Token</strong></td>
+                    <td class="mono">ERC-1967 Beacon Slot + Bytecode Hash</td>
+                    <td>Reverts swap if beacon does not match official registry</td>
+                    <td><span class="status-tag" data-state="planned">PLANNED</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="changelog" style="margin-top:52px" aria-labelledby="changelog-h2">
+            <h2 id="changelog-h2" style="font-size:24px;font-weight:480;margin:0 0 12px">Public Parameter Change Log</h2>
+            <p style="color:var(--grove-soft);max-width:66ch;margin:0 0 18px">
+              Every update to keeper spending ceilings, cooldown windows, or official token configuration is logged publicly with date, old value, new value, and reason.
+            </p>
+            <div class="registry-table-wrap">
+              <table class="registry-table">
+                <thead>
+                  <tr>
+                    <th>Date (UTC)</th>
+                    <th>Parameter</th>
+                    <th>Change</th>
+                    <th>Reason</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">2026-12-14</td>
+                    <td>Daily Treasury Spend Ceiling</td>
+                    <td class="mono">Genesis -&gt; 35% max / 24h</td>
+                    <td>Initial hard cap specification locked prior to mainnet launch.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">2026-12-14</td>
+                    <td>ANU Quantum Entropy Cadence</td>
+                    <td class="mono">Genesis -&gt; 1 draw / 24h epoch</td>
+                    <td>Keeps daily keeper trades instant while protecting ANU QRNG quota.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">2026-12-14</td>
+                    <td>Wash-Trading Policy</td>
+                    <td class="mono">Zero synthetic beats enforced</td>
+                    <td>Prohibits paired self-trade volume loops across all keeper contracts.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer" style="padding-top:36px">
+        <div class="wrap">
+          <div class="footer-editorial" style="padding-bottom:28px">
+            <div class="footer-colophon">
+              <a class="brand-link" href="/"><span>GROVIA</span></a>
+              <p class="footer-desc">Official anti-clone registry for Robinhood Chain.</p>
+              <div class="theme-switcher" role="group" aria-label="Color theme preference">
+                <button type="button" class="theme-opt" data-theme-opt="system" aria-pressed="false">System</button>
+                <button type="button" class="theme-opt" data-theme-opt="light" aria-pressed="false">Light</button>
+                <button type="button" class="theme-opt" data-theme-opt="dark" aria-pressed="true">Dark</button>
+              </div>
+            </div>
+            <div class="footer-directory" id="site-footer-links"></div>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <span>&copy; 2026 GROVIA · Robinhood Chain</span>
+          <span><a href="/" style="color:var(--grove-fruit)">Return to The Grove</a></span>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/contractsMain.ts"></script>
+  </body>
+</html>

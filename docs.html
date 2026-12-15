@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protocol Documentation · GROVIA</title>
+    <meta name="description" content="Technical documentation for GROVIA living coin keepers, creator fee escrow, NVDA/SPY stock reserve, daily ANU Quantum Epochs, and SHA-256 public receipts." />
+  <link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to documentation</a>
+    <div class="page-shell">
+      <div class="rails" aria-hidden="true"></div>
+      <div id="site-header"></div>
+
+      <main id="main-content" class="subpage-main">
+        <div class="wrap">
+          <span class="eyebrow">:: Protocol Specification ::</span>
+          <h1 class="section-h2" style="margin-top:12px">GROVIA Technical Documentation</h1>
+          <p class="section-lead" style="margin-bottom:36px">
+            How living coin keepers operate on Robinhood Chain, which modules are live versus planned, and how every visitor verifies receipts locally.
+          </p>
+
+          <div class="docs-layout">
+            <nav class="docs-toc" aria-label="Documentation sections">
+              <a href="#doc-overview" data-active="true">1. Living Keeper Mechanism</a>
+              <a href="#doc-instant-vs-quantum">2. Instant Moves vs ANU Epoch</a>
+              <a href="#doc-hard-caps">3. Hard Treasury Caps</a>
+              <a href="#doc-receipts">4. SHA-256 Hash Receipts</a>
+              <a href="#doc-forecast">5. Hourly Crowd Forecasts</a>
+              <a href="#doc-honesty">6. Live vs Planned Matrix</a>
+            </nav>
+
+            <article class="docs-article">
+              <h2 id="doc-overview">1. Living Keeper Mechanism</h2>
+              <p>
+                Every coin launched through GROVIA on Pons (Robinhood Chain) receives a dedicated keeper contract bound as its creator-fee recipient. Instead of creator fees sitting idle or draining to an opaque wallet, the keeper converts fee escrow into five observable actions: Root Support dip buybacks, Canopy Trim rally rebalancing, Fruit Graft accumulation of real stock tokens (NVDA and SPY), Deadwood Burn permanent supply cuts, and Harvest Drop holder gifts.
+              </p>
+              <p>
+                Synthetic wash-trading beats are strictly forbidden. Every chart candle comes from genuine spot swaps and capped, receipt-sealed keeper actions.
+              </p>
+
+              <h2 id="doc-instant-vs-quantum">2. Instant Daily Moves vs Daily ANU Quantum Epoch</h2>
+              <p>
+                Daily keeper execution runs immediately on deterministic on-chain thresholds without waiting for external quantum randomness. This guarantees responsive fee deployment and protects external API quotas.
+              </p>
+              <p>
+                Separately, once every 24 hours, the scheduled <strong>ANU Quantum Epoch</strong> performs one genuine optical vacuum measurement from the Australian National University quantum random number source. That single daily entropy value selects the macro epoch move (Mega Burn, Stock Reserve Graft, or Holder Harvest Drop). The crowd locks predictions before the draw closes, and the resulting execution is sealed into the receipt chain.
+              </p>
+
+              <h2 id="doc-hard-caps">3. Hard Treasury Caps &amp; Trust Assumptions</h2>
+              <p>
+                Weakest trust assumption first: GROVIA smart contracts have not yet completed an independent external security audit (status: PLANNED). Until audited and deployed, pre-launch telemetry surfaces carry local SIMULATION badges and contract slots display "Published here at launch".
+              </p>
+              <ul>
+                <li>Daily spend ceiling: 35% of keeper fee escrow per 24-hour window.</li>
+                <li>Per-move ceilings: 25% max for Fruit Graft, 15% max for Root Support, 8% max balance for Canopy Trim.</li>
+                <li>Slippage guard: 1.5% hard revert limit on keeper swaps.</li>
+                <li>Zero admin drain: site configuration admins can update display metadata and site mode only; they cannot move keeper escrow or stock reserves.</li>
+              </ul>
+
+              <h2 id="doc-receipts">4. Verifying SHA-256 Public Receipts</h2>
+              <p>
+                Each keeper move records a deterministic payload string joined with the previous receipt hash: <code class="mono">SHA-256(prevHash + "|" + payload)</code>. Because each hash commits to all prior moves, editing or omitting a single historical trade invalidates the entire subsequent chain. Visitors can click <em>Verify SHA-256 locally</em> on the homepage to recompute the digest in their own browser using the native Web Crypto API and export a signed Receipt Card PNG.
+              </p>
+
+              <h2 id="doc-forecast">5. Hourly FOMO Rounds &amp; Public Leaderboard</h2>
+              <p>
+                Each hourly round displays a live countdown ring. Watchers pick which of the five keeper moves they expect next. Submissions lock before execution begins, preventing front-running of the leaderboard. Accuracy scores update only after a sealed receipt resolves the round.
+              </p>
+
+              <h2 id="doc-honesty">6. Honest Live vs Planned Status Matrix</h2>
+              <div class="registry-table-wrap" style="margin-top:16px">
+                <table class="registry-table">
+                  <thead>
+                    <tr>
+                      <th>Module</th>
+                      <th>Status</th>
+                      <th>Verification Note</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Client-side SHA-256 Receipt Verifier &amp; PNG Card</td>
+                      <td><span class="status-tag" data-state="live">LIVE</span></td>
+                      <td>Runs locally via Web Crypto API on every receipt card.</td>
+                    </tr>
+                    <tr>
+                      <td>Hourly Forecast Console &amp; Leaderboard API</td>
+                      <td><span class="status-tag" data-state="live">LIVE</span></td>
+                      <td>Labeled SIMULATION locally until official CA publishes.</td>
+                    </tr>
+                    <tr>
+                      <td>Cached Server RPC Proxy &amp; Anti-Clone Registry</td>
+                      <td><span class="status-tag" data-state="live">LIVE</span></td>
+                      <td>Executes eth_getCode with Robinhood Chain ID verification.</td>
+                    </tr>
+                    <tr>
+                      <td>Grove Concierge (Chain-grounded Guide)</td>
+                      <td><span class="status-tag" data-state="live">LIVE</span></td>
+                      <td>Grounded in keeper facts; never executes or decides trades.</td>
+                    </tr>
+                    <tr>
+                      <td>Daily ANU Quantum Epoch Draw</td>
+                      <td><span class="status-tag" data-state="planned">PLANNED</span></td>
+                      <td>Displays a scheduled 24h simulation countdown pre-launch; live ANU vacuum draw activates at mainnet launch.</td>
+                    </tr>
+                    <tr>
+                      <td>Pons Keeper Factory &amp; NVDA/SPY Reserve Contracts</td>
+                      <td><span class="status-tag" data-state="planned">PLANNED</span></td>
+                      <td>Addresses activate automatically once published in Admin v2.1.</td>
+                    </tr>
+                    <tr>
+                      <td>Independent External Security Audit</td>
+                      <td><span class="status-tag" data-state="planned">PLANNED</span></td>
+                      <td>Scheduled prior to full public liquidity launch.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer" style="padding-top:36px">
+        <div class="wrap">
+          <div class="footer-editorial" style="padding-bottom:28px">
+            <div class="footer-colophon">
+              <a class="brand-link" href="/"><span>GROVIA</span></a>
+              <p class="footer-desc">Technical specification for living coin keepers on Robinhood Chain.</p>
+              <div class="theme-switcher" role="group" aria-label="Color theme preference">
+                <button type="button" class="theme-opt" data-theme-opt="system" aria-pressed="false">System</button>
+                <button type="button" class="theme-opt" data-theme-opt="light" aria-pressed="false">Light</button>
+                <button type="button" class="theme-opt" data-theme-opt="dark" aria-pressed="true">Dark</button>
+              </div>
+            </div>
+            <div class="footer-directory" id="site-footer-links"></div>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <span>&copy; 2026 GROVIA · Robinhood Chain</span>
+          <span><a href="/contracts" style="color:var(--grove-fruit)">Inspect Anti-Clone Contracts</a></span>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/docsMain.ts"></script>
+  </body>
+</html>

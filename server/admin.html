@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>GROVIA Admin v2.1</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: #080c09;
+        color: #f2f5ef;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 32px 18px;
+      }
+      .shell { max-width: 720px; margin: 0 auto; }
+      .card {
+        background: #0f1611;
+        border: 1px solid rgba(214, 229, 210, 0.16);
+        border-radius: 14px;
+        padding: 24px;
+        margin-bottom: 18px;
+      }
+      h1 { margin: 0 0 6px; font-size: 24px; font-weight: 600; }
+      h2 { margin: 0 0 14px; font-size: 16px; color: #e3b34c; text-transform: uppercase; letter-spacing: 0.06em; }
+      label { display: block; font-size: 13px; color: #b8c4b6; margin: 12px 0 6px; }
+      input, select, textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(214, 229, 210, 0.22);
+        background: #080c09;
+        color: #f2f5ef;
+        font-size: 14px;
+      }
+      button {
+        margin-top: 14px;
+        height: 44px;
+        padding: 0 18px;
+        border-radius: 8px;
+        border: 1px solid rgba(227, 179, 76, 0.45);
+        background: #2f7d4f;
+        color: #f7fbf8;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      button.secondary { background: #151f18; border-color: rgba(214, 229, 210, 0.25); }
+      .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .msg { margin-top: 12px; font-family: monospace; font-size: 13px; color: #7ee0a4; }
+      .err { color: #d96b43; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="card">
+        <h1>GROVIA Admin v2.1</h1>
+        <p style="margin:0;color:#839184;font-size:13px">Server-authenticated site configuration. Not linked on any public page.</p>
+      </div>
+
+      <section class="card" id="login-panel">
+        <h2>Sign In</h2>
+        <form id="login-form">
+          <label for="admin-password">Admin Password</label>
+          <input id="admin-password" type="password" autocomplete="current-password" required />
+          <button type="submit">Unlock Admin</button>
+          <div id="login-msg" class="msg"></div>
+        </form>
+      </section>
+
+      <section id="config-panel" hidden>
+        <form id="config-form">
+          <!-- Group 1: Site Mode -->
+          <div class="card">
+            <h2>1. Site Mode</h2>
+            <label for="cfg-mode">Active Mode</label>
+            <select id="cfg-mode">
+              <option value="LIVE">LIVE</option>
+              <option value="MAINTENANCE">MAINTENANCE</option>
+              <option value="DEVELOPMENT">DEVELOPMENT</option>
+            </select>
+            <label for="cfg-message">Status / Maintenance Message</label>
+            <textarea id="cfg-message" rows="2"></textarea>
+          </div>
+
+          <!-- Group 2: Socials -->
+          <div class="card">
+            <h2>2. Socials</h2>
+            <label for="cfg-x">X (Twitter) URL (leave empty to hide pre-launch)</label>
+            <input id="cfg-x" type="url" placeholder="https://x.com/..." />
+            <label for="cfg-github">GitHub URL (leave empty to hide pre-launch)</label>
+            <input id="cfg-github" type="url" placeholder="https://github.com/..." />
+            <label for="cfg-tg">Telegram URL (leave empty to hide pre-launch)</label>
+            <input id="cfg-tg" type="url" placeholder="https://t.me/..." />
+          </div>
+
+          <!-- Group 3: Token -->
+          <div class="card">
+            <h2>3. Token</h2>
+            <label for="cfg-ticker">Ticker (leave empty to show "Revealed at launch")</label>
+            <input id="cfg-ticker" type="text" placeholder="Leave empty for pre-launch" />
+            <label for="cfg-ca">Official Contract Address (leave empty for pre-launch)</label>
+            <input id="cfg-ca" type="text" placeholder="0x..." />
+          </div>
+
+          <div class="card">
+            <div class="row">
+              <button type="submit">Save Configuration</button>
+              <button type="button" class="secondary" id="logout-btn">Log Out</button>
+              <a href="/" style="color:#e3b34c;margin-left:auto;font-size:13px">Open Public Site</a>
+            </div>
+            <div id="save-msg" class="msg"></div>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="/admin-app.js?v=2.1" defer></script>
+  </body>
+</html>

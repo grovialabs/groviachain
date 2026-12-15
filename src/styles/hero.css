@@ -1,0 +1,1755 @@
+/* Band 1: Saltmere 1:1 Canopy Hero + Moiraloom Tracking Tour + Jatte Coin Dolly Finale */
+
+/* Quiet 3-column Masthead (Saltmere spatial geometry) */
+.masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 76px;
+  padding: 0 var(--edge);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  transition: background-color 0.28s var(--ease-grove), border-color 0.28s var(--ease-grove);
+  border-bottom: 1px solid transparent;
+}
+
+.masthead.scrolled {
+  background: rgba(8, 12, 9, 0.88);
+  border-bottom-color: var(--grove-line);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme='light'] .masthead.scrolled {
+  background: rgba(242, 244, 238, 0.9);
+}
+
+.masthead-brand-group {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--grove-ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  color: var(--grove-fruit);
+  flex-shrink: 0;
+}
+
+.main-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Plain muted text links with zero per-link containers (Pattern #5) */
+.main-nav a {
+  color: var(--grove-soft);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  padding: 10px 2px;
+  transition: color 0.18s ease;
+  position: relative;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current='page'] {
+  color: var(--grove-ink);
+}
+
+.main-nav a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: var(--grove-fruit);
+}
+
+.masthead-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--grove-glass-border);
+  background: var(--grove-glass);
+  color: var(--grove-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--grove-fruit);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.nav-cta {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(227, 179, 76, 0.36);
+  background: var(--grove-canopy);
+  color: var(--grove-canopy-ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-cta:hover {
+  background: var(--grove-canopy-hover);
+  border-color: var(--grove-fruit);
+}
+
+.nav-cta:active {
+  transform: translateY(1px);
+}
+
+.social-icon-btn[hidden] {
+  display: none !important;
+}
+
+.wallet-trigger-btn[data-wallet-state='connected'] {
+  background: rgba(15, 22, 17, 0.86);
+  border-color: rgba(126, 224, 164, 0.5);
+  color: var(--grove-ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+[data-theme='light'] .wallet-trigger-btn[data-wallet-state='connected'] {
+  background: rgba(242, 244, 238, 0.94);
+  border-color: rgba(31, 99, 59, 0.55);
+  color: var(--grove-ink);
+}
+
+.wallet-trigger-btn[data-wallet-state='wrong'] {
+  background: rgba(181, 69, 30, 0.22);
+  border-color: var(--grove-ember);
+  color: #ffd5c2;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.wallet-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7ee0a4;
+  flex-shrink: 0;
+}
+
+.wallet-trigger-btn[data-wallet-state='wrong'] .wallet-live-dot {
+  background: var(--grove-ember);
+}
+
+/* Compact Inline Config-Derived CA Pill inside Masthead (zero Hero canopy slicing!) */
+.header-ca-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--grove-line-strong);
+  background: rgba(11, 17, 13, 0.56);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+[data-theme='light'] .header-ca-pill {
+  background: rgba(242, 244, 238, 0.84);
+}
+
+.header-ca-val {
+  color: var(--grove-ink);
+  font-weight: 500;
+}
+
+.header-ca-ticker {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(227, 179, 76, 0.34);
+  background: rgba(227, 179, 76, 0.12);
+  color: var(--grove-fruit);
+  font-size: 11px;
+}
+
+.header-ca-btn,
+.header-ca-link {
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--grove-line-strong);
+  background: rgba(15, 22, 17, 0.72);
+  color: var(--grove-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+[data-theme='light'] .header-ca-btn,
+[data-theme='light'] .header-ca-link {
+  background: rgba(231, 236, 226, 0.9);
+}
+
+.header-ca-btn:not(:disabled):hover,
+.header-ca-link:hover {
+  border-color: var(--grove-fruit);
+  color: var(--grove-ink);
+}
+
+.header-ca-btn:disabled {
+  display: none;
+}
+
+.header-ca-link[hidden] {
+  display: none !important;
+}
+
+.mobile-drawer-ca {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--grove-line);
+  background: var(--grove-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-ca-btn,
+.mobile-ca-link {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--grove-line-strong);
+  background: var(--grove-ground);
+  color: var(--grove-ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px !important;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--grove-line-strong) !important;
+}
+
+.mobile-ca-btn:disabled {
+  opacity: 0.52;
+}
+
+.mobile-drawer-socials {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.mobile-social-pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--grove-line-strong);
+  background: var(--grove-surface);
+  color: var(--grove-ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px !important;
+  border-bottom: 1px solid var(--grove-line-strong) !important;
+}
+
+.mobile-social-pill[hidden] {
+  display: none !important;
+}
+
+.mobile-drawer-wallet {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 48px;
+}
+
+/* Shared Wallet Popover (SAYYN pattern: Robinhood Mainnet 4663 default + Testnet 46630 toggle) */
+.wallet-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(4, 7, 5, 0.52);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 86px var(--edge) 24px;
+}
+
+.wallet-popover-backdrop[data-open='true'] {
+  display: flex;
+}
+
+.wallet-popover {
+  width: min(376px, calc(100vw - 24px));
+  border-radius: 16px;
+  border: 1px solid var(--grove-glass-border);
+  background: var(--grove-surface);
+  color: var(--grove-ink);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.58), inset 0 1px 0 var(--grove-glass-hi);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wallet-pop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wallet-pop-head strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 560;
+}
+
+.wallet-pop-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--grove-quiet);
+}
+
+.wallet-pop-close {
+  min-width: 44px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--grove-line-strong);
+  background: var(--grove-ground);
+  color: var(--grove-soft);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.wallet-net-block {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--grove-line);
+  background: var(--grove-ground);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wallet-net-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--grove-quiet);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.wallet-net-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wallet-net-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--grove-line-strong);
+  background: var(--grove-surface);
+  color: var(--grove-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.wallet-net-btn small {
+  font-size: 11px;
+  color: var(--grove-quiet);
+}
+
+.wallet-net-btn[aria-pressed='true'] {
+  border-color: var(--grove-fruit);
+  background: rgba(227, 179, 76, 0.16);
+  color: var(--grove-ink);
+}
+
+.wallet-net-btn[aria-pressed='true'] small {
+  color: var(--grove-fruit);
+}
+
+.wallet-wrong-net {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(217, 107, 67, 0.55);
+  background: rgba(217, 107, 67, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wallet-switch-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--grove-ember);
+  background: var(--grove-ember);
+  color: #fffaf7;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.wallet-connected-box {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(126, 224, 164, 0.34);
+  background: rgba(47, 125, 79, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-addr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wallet-addr-val {
+  display: block;
+  font-size: 14px;
+  color: var(--grove-ink);
+  margin-top: 2px;
+}
+
+.wallet-conn-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.wallet-sec-btn,
+.wallet-disconnect-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--grove-line-strong);
+  background: var(--grove-surface);
+  color: var(--grove-ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.wallet-disconnect-btn:hover {
+  border-color: var(--grove-ember);
+  color: var(--grove-ember);
+}
+
+.wallet-disconnected-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-connect-primary {
+  min-height: 46px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(227, 179, 76, 0.44);
+  background: var(--grove-canopy);
+  color: var(--grove-canopy-ink);
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 520;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.wallet-connect-primary:hover {
+  background: var(--grove-canopy-hover);
+}
+
+.wallet-chain-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--grove-quiet);
+}
+
+.wallet-chain-meta a {
+  color: var(--grove-fruit);
+  text-decoration: none;
+}
+
+.wallet-notice {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--grove-soft);
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--grove-line);
+  background: var(--grove-ground);
+}
+
+.wallet-notice[hidden],
+.wallet-wrong-net[hidden],
+.wallet-connected-box[hidden],
+.wallet-disconnected-box[hidden] {
+  display: none !important;
+}
+
+/* Mobile Menu Button (Labeled — never bare hamburger!) */
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  min-width: 78px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--grove-glass-border);
+  background: var(--grove-glass);
+  color: var(--grove-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 12, 9, 0.96);
+  padding: 84px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+[data-theme='light'] .mobile-drawer {
+  background: rgba(242, 244, 238, 0.97);
+}
+
+.mobile-drawer[data-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 22px;
+  font-weight: 450;
+  color: var(--grove-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--grove-line);
+}
+
+.mobile-drawer-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  min-width: 78px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--grove-line-strong);
+  background: var(--grove-surface);
+  color: var(--grove-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* HERO VIEWPORT (Saltmere 1:1 Spatial Staging) */
+.hero-scene {
+  position: relative;
+  width: 100%;
+  background: var(--grove-ground);
+  z-index: 4;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 680px;
+  height: 100dvh;
+  overflow: hidden;
+  --rule-inset: 7.2%;
+  --control-bottom: calc(7.2% + 18px);
+}
+
+/* Seamless Atmospheric Mist Dissolve Veil at bottom of Hero -> merges organically into 3D Grove Tour */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(140px, 22vh, 230px);
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 11, 8, 0) 0%,
+    rgba(5, 11, 8, 0.42) 48%,
+    rgba(5, 11, 8, 0.88) 82%,
+    #050b08 100%
+  );
+}
+
+[data-theme='light'] .hero::after {
+  background: linear-gradient(
+    180deg,
+    rgba(242, 244, 238, 0) 0%,
+    rgba(20, 32, 24, 0.32) 55%,
+    #050b08 100%
+  );
+}
+
+/* Bespoke Atmospheric Grove Backdrop (<img> with fetchpriority=high, R-40) + Cursor Parallax */
+.hero-backdrop {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  overflow: hidden;
+  transform: scale(1.04);
+  will-change: transform;
+  transition: transform 0.16s linear;
+}
+
+.hero-backdrop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  transform: scale(1.02);
+  filter: saturate(0.88) brightness(0.76) contrast(1.06);
+  transition: opacity 0.45s ease;
+}
+
+.hero-backdrop .backdrop-light {
+  opacity: 0;
+  filter: saturate(0.92) brightness(0.96);
+}
+
+[data-theme='light'] .hero-backdrop .backdrop-dark {
+  opacity: 0;
+}
+
+[data-theme='light'] .hero-backdrop .backdrop-light {
+  opacity: 1;
+}
+
+.hero-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grove-scrim-hero);
+  z-index: 1;
+}
+
+.hero-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grove-scrim-vert);
+  z-index: 2;
+}
+
+/* 3D WebGL Living Coin-Tree Canvas */
+.hero-webgl {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.hero-webgl:active {
+  cursor: grabbing;
+}
+
+.hero-webgl canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Saltmere Hero Frame Grid + Subtle Corner Dot-Matrix Edge Accents (Pass 5: framing edges only, zero text interference) */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero-grid::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--rule-inset);
+  height: 1px;
+  background: var(--grove-line);
+}
+
+.hero-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(227, 179, 76, 0.34) 1px, transparent 1px),
+    radial-gradient(rgba(110, 231, 160, 0.22) 1px, transparent 1px);
+  background-size: 12px 12px, 24px 24px;
+  background-position: 0 0, 6px 6px;
+  /* Confine strictly to outer left/right framing edges away from H1, cards, and center 3D tree */
+  -webkit-mask-image:
+    radial-gradient(ellipse 14% 26% at 2% 28%, rgba(0, 0, 0, 0.85) 0%, transparent 100%),
+    radial-gradient(ellipse 14% 24% at 98% 78%, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 14% 26% at 2% 28%, rgba(0, 0, 0, 0.85) 0%, transparent 100%),
+    radial-gradient(ellipse 14% 24% at 98% 78%, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+  opacity: 0.72;
+}
+
+[data-theme='light'] .hero-grid::after {
+  background-image:
+    radial-gradient(rgba(148, 101, 17, 0.34) 1px, transparent 1px),
+    radial-gradient(rgba(31, 99, 59, 0.22) 1px, transparent 1px);
+  opacity: 0.56;
+}
+
+/* Hero Copy Block (Top-Left — Immediately visible at ms 0, generous air clear of 3D canopy!) */
+.hero-copy {
+  position: absolute;
+  left: var(--edge);
+  top: clamp(120px, 17.5vh, 172px);
+  z-index: 10;
+  max-width: min(33vw, 456px);
+  pointer-events: none;
+}
+
+.hero-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.8vw, 94px);
+  font-weight: 420;
+  line-height: 0.96;
+  letter-spacing: -0.046em;
+  color: var(--grove-ink);
+  font-variation-settings: 'opsz' 96;
+}
+
+.hero-h1 .accent-word {
+  color: var(--grove-fruit);
+}
+
+.hero-lead {
+  margin: 22px 0 0;
+  max-width: 38ch;
+  font-size: clamp(14.5px, 1.06vw, 16.5px);
+  line-height: 1.54;
+  color: var(--grove-soft);
+}
+
+/* Hero Bottom-Left Inline Product Execution + Proof Bar */
+.hero-actions {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--control-bottom);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: min(44vw, 560px);
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-primary-btn {
+  height: 48px;
+  padding: 0 22px 0 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(227, 179, 76, 0.42);
+  background: linear-gradient(180deg, rgba(47, 125, 79, 0.94), rgba(33, 94, 59, 0.96));
+  color: var(--grove-canopy-ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 248, 224, 0.22);
+  transition: transform 0.16s ease, filter 0.18s ease, border-color 0.18s ease;
+}
+
+.hero-primary-btn:hover {
+  filter: brightness(1.08);
+  border-color: var(--grove-fruit);
+}
+
+.hero-primary-btn:active {
+  transform: scale(0.98);
+}
+
+.hero-btn-disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--grove-fruit);
+  color: #121b14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Inline 5-Move Quick Forecast Chips right inside Hero (Pattern #2: hero executes inline!) */
+.hero-quick-moves {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.move-chip {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--grove-glass-border);
+  background: var(--grove-glass);
+  color: var(--grove-soft);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.move-chip:hover,
+.move-chip[aria-pressed='true'] {
+  border-color: var(--grove-fruit);
+  color: var(--grove-ink);
+  background: rgba(227, 179, 76, 0.18);
+}
+
+/* Verifiable Proof Row (replaces Saltmere's fictional 4.8 avatars) */
+.hero-proof-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--grove-soft);
+}
+
+.hero-proof-hash {
+  color: var(--grove-ink);
+  font-weight: 500;
+}
+
+.hero-proof-verify {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid var(--grove-line-strong);
+  background: rgba(15, 22, 17, 0.72);
+  color: var(--grove-fruit);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+[data-theme='light'] .hero-proof-verify {
+  background: rgba(242, 244, 238, 0.86);
+}
+
+.hero-proof-verify:hover {
+  border-color: var(--grove-fruit);
+}
+
+/* Spatial AR World-Space Pins (design-spatial-ar-readouts, Saltmere pill + plus badge class) */
+.ar-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.ar-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 236, 222, 0.24);
+  background: rgba(10, 15, 12, 0.78);
+  color: var(--grove-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+[data-theme='light'] .ar-pin {
+  background: rgba(242, 245, 239, 0.9);
+  border-color: rgba(18, 27, 20, 0.2);
+}
+
+.ar-pin:hover,
+.ar-pin:focus-visible {
+  border-color: var(--grove-fruit);
+  background: rgba(14, 22, 16, 0.92);
+  box-shadow: 0 0 0 1px rgba(227, 179, 76, 0.35), 0 10px 26px rgba(0, 0, 0, 0.44);
+}
+
+.ar-pin-plus {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 236, 222, 0.34);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--grove-fruit);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ar-pin:hover .ar-pin-plus {
+  background: var(--grove-fruit);
+  border-color: var(--grove-fruit);
+  color: #0b120d;
+}
+
+/* 2 Draggable Frosted Glass AR Cards (Right Side — Saltmere exact proportion + refract-rain-glass wet rim) */
+.hero-cards {
+  position: absolute;
+  right: var(--edge);
+  top: clamp(128px, 19vh, 176px);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ar-card {
+  position: relative;
+  width: clamp(164px, 12.2vw, 192px);
+  min-height: clamp(182px, 13.8vw, 206px);
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--grove-glass);
+  border: 1px solid var(--grove-glass-border);
+  backdrop-filter: blur(11px) saturate(125%);
+  box-shadow:
+    inset 0 1px 0 var(--grove-glass-hi),
+    inset 0 -1px 0 rgba(47, 125, 79, 0.16),
+    0 18px 40px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  user-select: none;
+  touch-action: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Subtle wet refractive rim shimmer (refract-rain-glass + rain-on-controls) */
+.ar-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 248, 224, 0.36) 0%,
+    rgba(227, 179, 76, 0.16) 28%,
+    transparent 56%,
+    rgba(126, 224, 164, 0.22) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.ar-card:hover {
+  border-color: rgba(227, 179, 76, 0.44);
+}
+
+.ar-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ar-card-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--grove-ink);
+}
+
+.ar-card-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--grove-quiet);
+  flex-shrink: 0;
+}
+
+.ar-card-open {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--grove-line-strong);
+  background: transparent;
+  color: var(--grove-ink);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-card-viz {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 4px;
+}
+
+.ar-card-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--grove-ink);
+  line-height: 1.1;
+}
+
+.ar-card-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--grove-soft);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Specimen Switcher + Pause Motion Control (Bottom-Right) */
+.specimen-nav {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--control-bottom);
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--grove-glass-border);
+  background: var(--grove-glass);
+  backdrop-filter: blur(10px);
+}
+
+.specimen-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--grove-ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.specimen-btn:hover {
+  background: rgba(227, 179, 76, 0.14);
+  border-color: rgba(227, 179, 76, 0.35);
+}
+
+.specimen-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--grove-ink);
+  padding: 0 10px;
+  min-width: 148px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.specimen-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--grove-line-strong);
+  margin: 0 2px;
+}
+
+/* MOIRALOOM PINNED SCROLL-SCRUBBED TRACKING SHOT + JATTE DOLLY-INTO-COIN FINALE */
+.grove-tour {
+  position: relative;
+  width: 100%;
+  height: 340vh;
+  background: #050b08;
+  margin-top: -2px;
+  z-index: 5;
+}
+
+.grove-tour-sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* Top atmospheric mist bridge matching Hero::after for seamless cross-dissolve */
+.grove-tour-sticky::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 130px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(180deg, #050b08 0%, rgba(5, 11, 8, 0.55) 45%, rgba(5, 11, 8, 0) 100%);
+}
+
+.grove-tour-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Foreground Botanical Framing Parallax Silhouette (clean edge framing, zero muddy blobs) */
+.tour-canopy-fg {
+  position: absolute;
+  inset: -4% -6%;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(ellipse 30% 18% at 0% 0%, rgba(5, 10, 7, 0.62), transparent 68%),
+    radial-gradient(ellipse 30% 18% at 100% 0%, rgba(5, 10, 7, 0.62), transparent 68%),
+    linear-gradient(180deg, rgba(5, 10, 7, 0.38) 0%, transparent 18%, transparent 82%, rgba(5, 10, 7, 0.56) 100%);
+  will-change: transform;
+}
+
+[data-theme='light'] .tour-canopy-fg {
+  background:
+    linear-gradient(180deg, rgba(8, 14, 10, 0.28) 0%, transparent 16%, transparent 84%, rgba(8, 14, 10, 0.42) 100%);
+}
+
+/* Jatte Coin Dissolve Veil (dissolves coin bark-gold macro smoothly into page ground) */
+.tour-dissolve-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--grove-ground);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tour-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  padding: 96px var(--edge) 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tour-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tour-progress-rail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--grove-glass-border);
+  background: var(--grove-glass);
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.tour-firefly {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  color: var(--grove-quiet);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.tour-firefly-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--grove-line-strong);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.tour-firefly[data-active='true'] {
+  color: var(--grove-ink);
+}
+
+.tour-firefly[data-active='true'] .tour-firefly-dot {
+  background: var(--grove-fruit);
+  border-color: var(--grove-fruit);
+  transform: scale(1.22);
+}
+
+.tour-skip-btn {
+  pointer-events: auto;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--grove-line-strong);
+  background: var(--grove-glass);
+  color: var(--grove-soft);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  backdrop-filter: blur(8px);
+}
+
+.tour-skip-btn:hover {
+  border-color: var(--grove-fruit);
+  color: var(--grove-ink);
+}
+
+/* Alternating Opaque Station Narrative Cards (zero ghosting between station transitions!) */
+.tour-cards-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+
+.tour-station-card {
+  position: absolute;
+  width: min(382px, 88vw);
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 236, 222, 0.22);
+  background: rgba(10, 16, 12, 0.94);
+  backdrop-filter: blur(12px) saturate(120%);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 226, 0.16), 0 22px 48px rgba(0, 0, 0, 0.56);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.14s ease, transform 0.22s var(--ease-grove), visibility 0s linear 0.14s;
+}
+
+[data-theme='light'] .tour-station-card {
+  background: rgba(244, 247, 240, 0.96);
+  border-color: rgba(18, 27, 20, 0.2);
+}
+
+.tour-station-card[data-visible='true'] {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.22s var(--ease-grove) 0.12s, transform 0.26s var(--ease-grove) 0.12s, visibility 0s linear 0.12s;
+}
+
+.tour-station-card[data-side='left'] {
+  left: 0;
+  bottom: 24px;
+}
+
+.tour-station-card[data-side='right'] {
+  right: 0;
+  top: 28px;
+}
+
+.tour-station-card[data-side='finale'] {
+  left: 0;
+  bottom: 24px;
+}
+
+.tour-station-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grove-fruit);
+}
+
+.tour-station-card h3 {
+  margin: 8px 0 8px;
+  font-size: 24px;
+  font-weight: 480;
+  line-height: 1.18;
+  letter-spacing: -0.024em;
+  color: var(--grove-ink);
+}
+
+.tour-station-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.52;
+  color: var(--grove-soft);
+}
+
+.tour-station-metric {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--grove-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--grove-soft);
+}
+
+.tour-station-metric strong {
+  color: var(--grove-ink);
+  font-weight: 500;
+}
+
+/* Protocol Architecture Strip (replaces fictional partner logo bar) */
+.protocol-strip {
+  padding: 28px 0 36px;
+  border-top: 1px solid var(--grove-line);
+  background: var(--grove-ground);
+}
+
+.protocol-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.protocol-pill {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--grove-line);
+  background: var(--grove-surface);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+  min-width: 0;
+}
+
+.protocol-pill:hover {
+  border-color: var(--grove-fruit);
+  transform: translateY(-2px);
+}
+
+.protocol-pill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.protocol-pill-title {
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--grove-ink);
+}
+
+.protocol-pill-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--grove-quiet);
+}
+
+/* Narrow Desktop / Tablet Breakpoint (<= 1340px hides long ticker badge, <= 1160px hides inline CA pill to keep single-row nav crisp) */
+@media (max-width: 1340px) {
+  .header-ca-pill .header-ca-ticker {
+    display: none;
+  }
+}
+
+@media (max-width: 1160px) {
+  .header-ca-pill {
+    display: none;
+  }
+}
+
+/* Tablet Breakpoint (681px - 1024px) */
+@media (max-width: 1024px) {
+  .main-nav {
+    gap: 18px;
+  }
+
+  .hero-copy {
+    max-width: 440px;
+  }
+
+  .protocol-strip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* True Mobile 390px Hero & Tour Reflow */
+@media (max-width: 680px) {
+  .masthead {
+    height: 60px;
+    padding: 0 12px;
+    grid-template-columns: auto 1fr auto;
+    gap: 6px;
+  }
+
+  .brand-link {
+    font-size: 17px;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .social-icon-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    justify-self: center;
+    min-width: 72px;
+    padding: 0 10px;
+  }
+
+  .nav-cta {
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .header-ca-pill {
+    display: none;
+  }
+
+  .wallet-popover-backdrop {
+    padding: 72px 12px 16px;
+    justify-content: center;
+  }
+
+  .wallet-pop-close {
+    min-height: 44px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 780px;
+    padding: 72px 16px 86px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-grid,
+  .ar-pins-layer {
+    display: none;
+  }
+
+  .hero-copy {
+    order: 1;
+    position: relative;
+    left: auto;
+    top: auto;
+    max-width: 100%;
+    z-index: 10;
+  }
+
+  .hero-h1 {
+    font-size: clamp(34px, 9.8vw, 42px);
+    line-height: 1.0;
+  }
+
+  .hero-lead {
+    margin-top: 10px;
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  /* 2 horizontal glass cards side-by-side below subtitle (matching Saltmere 390px) */
+  .hero-cards {
+    order: 2;
+    position: relative;
+    right: auto;
+    top: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ar-card {
+    width: 100%;
+    min-height: 88px;
+    padding: 10px 10px;
+    border-radius: 12px;
+  }
+
+  .ar-card-viz {
+    display: none;
+  }
+
+  .ar-card-value {
+    font-size: 18px;
+  }
+
+  .ar-card-open {
+    width: 44px;
+    height: 44px;
+    margin: -6px -6px 0 0;
+  }
+
+  .hero-webgl {
+    order: 3;
+    position: relative;
+    height: 214px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .hero-actions {
+    order: 4;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    max-width: 100%;
+    gap: 10px;
+  }
+
+  .hero-proof-bar {
+    padding-right: 136px;
+  }
+
+  .hero-primary-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  .move-chip {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .hero-proof-verify {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .specimen-nav {
+    order: 5;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    justify-content: space-between;
+    border-radius: 14px;
+    padding: 4px 6px;
+  }
+
+  .specimen-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .specimen-label {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Mobile Tour: compact tap-rail instead of 260vh scroll trap */
+  .grove-tour {
+    height: auto;
+  }
+
+  .grove-tour-sticky {
+    position: relative;
+    height: auto;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .grove-tour-canvas {
+    position: relative;
+    height: 224px;
+  }
+
+  .tour-hud {
+    position: relative;
+    padding: 12px 16px 16px;
+    gap: 10px;
+  }
+
+  .tour-top-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tour-progress-rail {
+    width: 100%;
+    justify-content: space-between;
+    padding: 4px 6px;
+  }
+
+  .tour-firefly {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+
+  .tour-skip-btn {
+    min-height: 44px;
+  }
+
+  .tour-station-card {
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100%;
+    padding: 16px 18px;
+    display: none;
+  }
+
+  .tour-station-card[data-visible='true'] {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .protocol-strip {
+    padding: 16px 0 20px;
+  }
+
+  .protocol-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .protocol-pill {
+    padding: 10px 12px;
+    min-height: 54px;
+  }
+
+  .protocol-pill:last-child {
+    grid-column: span 2;
+  }
+}

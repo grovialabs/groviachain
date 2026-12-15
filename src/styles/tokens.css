@@ -1,0 +1,235 @@
+/* Self-hosted variable fonts: Bricolage Grotesque + Spline Sans Mono (SIL OFL) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque-var.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Spline Sans Mono';
+  src: url('/fonts/spline-sans-mono-var.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
+
+  /* Exact 1440px responsive spatial unit (1 unit = 1px at 1440px) */
+  --unit: clamp(0.64px, 0.06944444vw, 1.22px);
+  --edge: 4.6%;
+  --rail-inset: calc(4.6% - 16px);
+  --wrap-width: min(86.4%, 1380px);
+
+  /* Living Morning Grove Palette — Dark Default (Deep Loam) */
+  --grove-ground: #080c09;
+  --grove-surface: #0f1611;
+  --grove-surface-2: #151f18;
+  --grove-ink: #f2f5ef;
+  --grove-soft: #b8c4b6;
+  --grove-quiet: #839184;
+
+  /* 3 Core + 1 Accent (R-29) */
+  --grove-canopy: #2f7d4f;
+  --grove-canopy-hover: #39925d;
+  --grove-canopy-ink: #f7fbf8;
+  --grove-fruit: #e3b34c;
+  --grove-fruit-soft: rgba(227, 179, 76, 0.16);
+  --grove-ember: #d96b43;
+
+  /* Hairlines & Glass (R-10 dose-capped) */
+  --grove-line: rgba(214, 229, 210, 0.13);
+  --grove-line-strong: rgba(214, 229, 210, 0.24);
+  --grove-rail: linear-gradient(180deg, rgba(227, 179, 76, 0.06) 0%, rgba(214, 229, 210, 0.16) 40%, rgba(227, 179, 76, 0.24) 100%);
+  --grove-glass: rgba(12, 19, 14, 0.62);
+  --grove-glass-border: rgba(226, 236, 222, 0.17);
+  --grove-glass-hi: rgba(255, 248, 226, 0.24);
+  --grove-lamp-core: rgba(227, 179, 76, 0.56);
+  --grove-lamp-mid: rgba(132, 204, 155, 0.22);
+  --grove-lamp-surface: rgba(227, 179, 76, 0.08);
+  --grove-scrim-hero: linear-gradient(
+    90deg,
+    rgba(6, 10, 7, 0.84) 0%,
+    rgba(6, 10, 7, 0.56) 38%,
+    rgba(6, 10, 7, 0.24) 64%,
+    rgba(6, 10, 7, 0.68) 100%
+  );
+  --grove-scrim-vert: linear-gradient(
+    180deg,
+    rgba(6, 10, 7, 0.66) 0%,
+    rgba(6, 10, 7, 0.12) 26%,
+    rgba(6, 10, 7, 0.16) 72%,
+    rgba(8, 12, 9, 0.96) 100%
+  );
+
+  /* Band 6: ONE Polarity Flip (Morning Clearing in Dark Mode) */
+  --charter-bg: #eef2ea;
+  --charter-surface: #e3e9dd;
+  --charter-ink: #121b14;
+  --charter-soft: #3a4a3d;
+  --charter-quiet: #516154;
+  --charter-line: rgba(18, 27, 20, 0.16);
+  --charter-accent: #8f6110;
+
+  /* Radii hierarchy (R-11) */
+  --radius-card: 16px;
+  --radius-panel: 12px;
+  --radius-chip: 8px;
+  --radius-pill: 999px;
+
+  /* Focus ring (R-32) */
+  --focus-ring: 0 0 0 2px #080c09, 0 0 0 4px #e3b34c;
+
+  /* Motion curve */
+  --ease-grove: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='light'] {
+  --grove-ground: #f2f4ee;
+  --grove-surface: #e7ece2;
+  --grove-surface-2: #dce4d6;
+  --grove-ink: #121b14;
+  --grove-soft: #364539;
+  --grove-quiet: #506053;
+
+  --grove-canopy: #1f633b;
+  --grove-canopy-hover: #185130;
+  --grove-canopy-ink: #f7faf6;
+  --grove-fruit: #946511;
+  --grove-fruit-soft: rgba(148, 101, 17, 0.12);
+  --grove-ember: #b5451e;
+
+  --grove-line: rgba(18, 27, 20, 0.14);
+  --grove-line-strong: rgba(18, 27, 20, 0.26);
+  --grove-rail: linear-gradient(180deg, rgba(31, 99, 59, 0.08) 0%, rgba(18, 27, 20, 0.16) 45%, rgba(148, 101, 17, 0.25) 100%);
+  --grove-glass: rgba(244, 247, 240, 0.78);
+  --grove-glass-border: rgba(18, 27, 20, 0.16);
+  --grove-glass-hi: rgba(255, 255, 255, 0.65);
+  --grove-lamp-core: rgba(148, 101, 17, 0.55);
+  --grove-lamp-mid: rgba(31, 99, 59, 0.24);
+  --grove-lamp-surface: rgba(148, 101, 17, 0.07);
+  --grove-scrim-hero: linear-gradient(
+    90deg,
+    rgba(242, 244, 238, 0.88) 0%,
+    rgba(242, 244, 238, 0.62) 38%,
+    rgba(242, 244, 238, 0.18) 64%,
+    rgba(242, 244, 238, 0.68) 100%
+  );
+  --grove-scrim-vert: linear-gradient(
+    180deg,
+    rgba(242, 244, 238, 0.72) 0%,
+    rgba(242, 244, 238, 0.10) 28%,
+    rgba(242, 244, 238, 0.18) 72%,
+    rgba(242, 244, 238, 0.98) 100%
+  );
+
+  /* Band 6 inverts cleanly to Deep Loam when global theme is Light */
+  --charter-bg: #0c130e;
+  --charter-surface: #131e16;
+  --charter-ink: #f2f5ef;
+  --charter-soft: #b8c4b6;
+  --charter-quiet: #869487;
+  --charter-line: rgba(214, 229, 210, 0.15);
+  --charter-accent: #e3b34c;
+
+  --focus-ring: 0 0 0 2px #f2f4ee, 0 0 0 4px #1f633b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--grove-ground);
+  color: var(--grove-ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--grove-ground);
+  color: var(--grove-ink);
+  font-family: var(--font-display);
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+/* Base interactive cursor and focus (R-32, R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select,
+label[for],
+[role='button'],
+[role='tab'],
+[role='switch'] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+img,
+canvas,
+svg,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  background: var(--grove-canopy);
+  color: var(--grove-canopy-ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border-radius: var(--radius-chip);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
