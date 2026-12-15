@@ -20,13 +20,15 @@ No wash trading. No admin drain. Hard caps on every move.
 | Grove Concierge (grounded guide, never trades) | Live |
 | Receipt hash verification in browser | Live |
 | Wallet connect (Robinhood Chain mainnet + testnet) | Live |
-| Keeper trading, escrow, stock reserve, burns, gifts | Simulation, labelled in the UI |
-| Keeper Factory and on-chain contracts | Planned, see [groviachain-core](https://github.com/groviachain/groviachain-core) |
-| Daily ANU Quantum Epoch | Planned, simulation countdown today |
-| Token | Not launched. No official contract address exists yet |
+| Keeper Factory and Genesis Keeper contracts | Live on Robinhood Chain mainnet (4663), source verified; see [groviachain-core](https://github.com/grovialabs/groviachain-core) |
+| On-chain receipt feed | Live, reads keeper `Receipt` events from mainnet and verifies the hash chain; awaiting the first epoch, so the count is honestly still 0 |
+| Keeper trading moves (support, trim, stock, burn, gifts) | Contracts live, first real-fee epoch not yet executed |
+| Daily ANU Quantum Epoch | Planned |
+| Token | Not launched. No official token contract address exists yet |
 
-Any address claiming to be GROVIA before the official announcement on the
-contracts page is not GROVIA.
+Any token claiming to be GROVIA before the official announcement on the
+[contracts page](https://groviachain.xyz/contracts) is not GROVIA. The
+contracts page is the single source of truth for official addresses.
 
 ## How it works
 
@@ -50,8 +52,9 @@ npm run dev
 npm run build
 ```
 
-Stack: TypeScript, Vite, Three.js, GSAP, Express. Public copy is English;
-simulation data is always labelled `SIMULATION` in place.
+Stack: TypeScript, Vite, Three.js, GSAP, Express. Public copy is English.
+Live surfaces read real mainnet data; the only projection left in the UI is
+the Plant slider, labelled `LOCAL PROJECTION` in place.
 
 ## Repository map
 
